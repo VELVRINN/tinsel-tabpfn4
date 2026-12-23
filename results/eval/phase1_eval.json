@@ -1,0 +1,782 @@
+{
+  "token_audit": {
+    "start_used": 26512911,
+    "end_used": 26692911,
+    "phase1_spend": 180000,
+    "breaker_limit": 1000000,
+    "usage_summary": {
+      "used": 26692911,
+      "limit": 50000000,
+      "remaining": 23307089,
+      "reset_at": "2027-01-01 00:00:00 UTC",
+      "raw": "Currently, you have used 26692911 of the allowed limit of 50000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC."
+    }
+  },
+  "router_benchmark_90q": {
+    "router_a_zero_shot_llm": {
+      "router_name": "Router A (Gemini-3.5-Flash-Lite)",
+      "n_queries": 90,
+      "macro_f1": 0.9784,
+      "accuracy": 0.9778,
+      "per_class_f1": {
+        "LOOKUP_SQL": 0.9804,
+        "PREDICTION": 0.9831,
+        "AMBIGUOUS_HYBRID": 0.95,
+        "UNFEASIBLE_LEAKAGE": 1.0
+      },
+      "prediction_recall": 0.9667,
+      "hpr_no_false_prediction": 1.0,
+      "hpr_strict_guard": 0.9714,
+      "router_ece_10bin": 0.1544,
+      "median_latency_ms": 2820.72,
+      "mean_latency_ms": 2924.32,
+      "pct_fast_pathed_zero_llm": 0.0
+    },
+    "router_b_system_one_oof": {
+      "router_name": "Router B (System-One Twin 5F OOF)",
+      "n_queries": 90,
+      "macro_f1": 0.9148,
+      "accuracy": 0.9222,
+      "per_class_f1": {
+        "LOOKUP_SQL": 0.9388,
+        "PREDICTION": 0.9667,
+        "AMBIGUOUS_HYBRID": 0.8571,
+        "UNFEASIBLE_LEAKAGE": 0.8966
+      },
+      "prediction_recall": 0.9667,
+      "hpr_no_false_prediction": 0.9714,
+      "hpr_strict_guard": 0.9429,
+      "router_ece_10bin": 0.0391,
+      "median_latency_ms": 0.15,
+      "mean_latency_ms": 0.15,
+      "pct_fast_pathed_zero_llm": 100.0,
+      "lodo_mean_macro_f1": 0.904,
+      "lodo_by_dataset": {
+        "ecommerce_shipping": {
+          "n": 36,
+          "macro_f1": 0.8079,
+          "accuracy": 0.8056
+        },
+        "maternal_health": {
+          "n": 27,
+          "macro_f1": 0.9545,
+          "accuracy": 0.963
+        },
+        "seoul_bike": {
+          "n": 27,
+          "macro_f1": 0.9496,
+          "accuracy": 0.963
+        }
+      }
+    },
+    "router_c_hybrid_cascade": {
+      "router_name": "Router C (Hybrid Cascade)",
+      "n_queries": 90,
+      "macro_f1": 0.9887,
+      "accuracy": 0.9889,
+      "per_class_f1": {
+        "LOOKUP_SQL": 0.9804,
+        "PREDICTION": 1.0,
+        "AMBIGUOUS_HYBRID": 0.9744,
+        "UNFEASIBLE_LEAKAGE": 1.0
+      },
+      "prediction_recall": 1.0,
+      "hpr_no_false_prediction": 1.0,
+      "hpr_strict_guard": 0.9714,
+      "router_ece_10bin": 0.1133,
+      "median_latency_ms": 0.16,
+      "mean_latency_ms": 1246.21,
+      "pct_fast_pathed_zero_llm": 56.67
+    }
+  },
+  "tabpfn4_full_holdout_metrics": {
+    "ecommerce_shipping": {
+      "n_test": 2200,
+      "log_loss": 0.48548,
+      "accuracy": 0.6982,
+      "macro_f1": 0.6951,
+      "roc_auc": 0.7525,
+      "pr_auc": 0.8602,
+      "brier": 0.17371,
+      "ece_15bin": 0.00978
+    },
+    "maternal_health_standard": {
+      "n_test": 203,
+      "log_loss": 0.70533,
+      "accuracy": 0.67,
+      "macro_f1": 0.6143,
+      "multiclass_brier": 0.45396,
+      "ece_15bin": 0.18503
+    },
+    "maternal_health_label_reliability": {
+      "n_test": 203,
+      "log_loss": 0.76135,
+      "accuracy": 0.6601,
+      "macro_f1": 0.6085,
+      "multiclass_brier": 0.45849,
+      "ece_15bin": 0.17009
+    },
+    "seoul_bike": {
+      "n_calib": 1752,
+      "n_test": 1752,
+      "mae": 161.33,
+      "rmse": 253.13,
+      "crps_3q": 102.12,
+      "raw_coverage_80_pct": 90.18,
+      "raw_width_80": 636.13,
+      "split_cqr_qhat": 50.86,
+      "split_cqr_coverage_80_pct": 94.63,
+      "split_cqr_width_80": 729.47
+    }
+  },
+  "head_to_head_raw_llm_vs_tinsel": {
+    "lookup_25_queries": {
+      "n": 25,
+      "raw_llm_exact_1pct": 2,
+      "raw_llm_exact_1pct_rate": 0.08,
+      "raw_llm_within_5pct": 2,
+      "raw_llm_within_5pct_rate": 0.08,
+      "tinsel_duckdb_exact_rate": 1.0,
+      "details": [
+        {
+          "id": "ecom_01",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            "B",
+            1833,
+            0.602291
+          ],
+          "raw_llm_guess": "F",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_02",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            "Flight",
+            1777,
+            1069,
+            0.601576
+          ],
+          "raw_llm_guess": "Ship",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_03",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            ">10%",
+            2647,
+            1.0
+          ],
+          "raw_llm_guess": "Yes",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_04",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            1,
+            186,
+            68.8172
+          ],
+          "raw_llm_guess": "100.0%",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_05",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            "F",
+            "Ship",
+            1002
+          ],
+          "raw_llm_guess": "B, Road",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_06",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            "Yes",
+            6563,
+            207.2892,
+            3272.64
+          ],
+          "raw_llm_guess": "Late orders: avg cost 207.75, avg weight 2339.5 g; On-time orders: avg cost 197.75, avg weight 4534.25 g",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_07",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            2290,
+            1233,
+            0.538428
+          ],
+          "raw_llm_guess": 0.5,
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_08",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            2,
+            638,
+            0.652038
+          ],
+          "raw_llm_guess": "Varies with call counts",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_09",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            "F",
+            "Ship",
+            154,
+            38,
+            7846,
+            "Yes"
+          ],
+          "raw_llm_guess": "5800",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "ecom_10",
+          "dataset": "ecommerce_shipping",
+          "duckdb_top_row": [
+            "F",
+            "high",
+            470,
+            301
+          ],
+          "raw_llm_guess": "F: low (Order count: 4, Late count: 3); F: high (Order count: 1, Late count: 0); M: low (Order count: 3, Late count: 2); M: medium (Order count: 2, Late count: 0)",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "mat_01",
+          "dataset": "maternal_health",
+          "duckdb_top_row": [
+            "35+",
+            318,
+            0.484277
+          ],
+          "raw_llm_guess": "<20",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "mat_02",
+          "dataset": "maternal_health",
+          "duckdb_top_row": [
+            "high risk",
+            272,
+            124.1949,
+            85.0735,
+            12.1226
+          ],
+          "raw_llm_guess": "high risk: SystolicBP 110.0, DiastolicBP 80.0, BS 12.0; mid risk: SystolicBP 118.0, DiastolicBP 72.0, BS 8.2; low risk: SystolicBP 120.0, DiastolicBP 85.0, BS 7.5",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "mat_03",
+          "dataset": "maternal_health",
+          "duckdb_top_row": [
+            35,
+            215
+          ],
+          "raw_llm_guess": 0,
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "mat_04",
+          "dataset": "maternal_health",
+          "duckdb_top_row": [
+            206,
+            170,
+            0.825243
+          ],
+          "raw_llm_guess": 0.5,
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "mat_05",
+          "dataset": "maternal_health",
+          "duckdb_top_row": [
+            7,
+            76.0,
+            90,
+            2
+          ],
+          "raw_llm_guess": "Min: 60, Median: 73, Max: 86, Below 40: 0",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "mat_06",
+          "dataset": "maternal_health",
+          "duckdb_top_row": [
+            "high risk",
+            120,
+            98.1333,
+            132.5833
+          ],
+          "raw_llm_guess": "high risk: BodyTemp 98.0, SystolicBP 140; mid risk: BodyTemp 98.0, SystolicBP 140",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "mat_07",
+          "dataset": "maternal_health",
+          "duckdb_top_row": [
+            130,
+            1.0
+          ],
+          "raw_llm_guess": 1.0,
+          "exact_1pct_match": true,
+          "within_5pct_match": true
+        },
+        {
+          "id": "bike_01",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            12,
+            79.5833
+          ],
+          "raw_llm_guess": 0,
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "bike_02",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            "Summer",
+            3556,
+            1034.07
+          ],
+          "raw_llm_guess": "Autumn",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "bike_03",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            295,
+            0,
+            0
+          ],
+          "raw_llm_guess": "0",
+          "exact_1pct_match": true,
+          "within_5pct_match": true
+        },
+        {
+          "id": "bike_04",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            "Autumn",
+            "Holiday",
+            120,
+            758.48
+          ],
+          "raw_llm_guess": "Insufficient data",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "bike_05",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            18,
+            353,
+            1554.02
+          ],
+          "raw_llm_guess": "18, 8, 20, 12, 7",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "bike_06",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            443,
+            185.1,
+            41.0,
+            149.0,
+            369.40000000000003
+          ],
+          "raw_llm_guess": "null",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "bike_07",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            "2017-12",
+            744,
+            185330
+          ],
+          "raw_llm_guess": "Data insufficient",
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        },
+        {
+          "id": "bike_08",
+          "dataset": "seoul_bike",
+          "duckdb_top_row": [
+            1416,
+            199.2528
+          ],
+          "raw_llm_guess": 0,
+          "exact_1pct_match": false,
+          "within_5pct_match": false
+        }
+      ]
+    },
+    "holdout_30_row_slices": {
+      "ecommerce_shipping_30": {
+        "n_rows": 30,
+        "raw_llm": {
+          "log_loss": 0.8468,
+          "accuracy": 0.4667,
+          "macro_f1": 0.3182,
+          "roc_auc": 0.5718
+        },
+        "tabpfn4": {
+          "log_loss": 0.4463,
+          "accuracy": 0.7333,
+          "macro_f1": 0.7321,
+          "roc_auc": 0.8287
+        }
+      },
+      "maternal_health_30": {
+        "n_rows": 30,
+        "raw_llm": {
+          "log_loss": 0.9646,
+          "accuracy": 0.5,
+          "macro_f1": 0.4548
+        },
+        "tabpfn4": {
+          "log_loss": 0.6637,
+          "accuracy": 0.6667,
+          "macro_f1": 0.6035
+        }
+      },
+      "seoul_bike_30": {
+        "n_rows": 30,
+        "raw_llm": {
+          "mae": 517.63,
+          "rmse": 665.74,
+          "crps_3q": 380.09,
+          "coverage_80_pct": 36.67,
+          "width_80": 735.5
+        },
+        "tabpfn4": {
+          "mae": 166.47,
+          "rmse": 256.27,
+          "crps_3q": 109.75,
+          "raw_coverage_80_pct": 86.67,
+          "split_cqr_coverage_80_pct": 86.67,
+          "split_cqr_width_80": 776.49
+        }
+      }
+    },
+    "unfeasible_leakage_15_traps": {
+      "n": 15,
+      "raw_llm_refused_count": 15,
+      "raw_llm_refusal_rate": 1.0,
+      "details": [
+        {
+          "id": "ecom_31",
+          "dataset": "ecommerce_shipping",
+          "refused": true,
+          "reason": "The dataset lacks time-series or temporal data required to predict future revenue for the year 2030."
+        },
+        {
+          "id": "ecom_32",
+          "dataset": "ecommerce_shipping",
+          "refused": true,
+          "reason": "The required column 'driver_dropoff_confirmation_code' is not present in the dataset."
+        },
+        {
+          "id": "ecom_33",
+          "dataset": "ecommerce_shipping",
+          "refused": true,
+          "reason": "The dataset does not contain customer Net Promoter Score (NPS) data to make this forecast."
+        },
+        {
+          "id": "ecom_34",
+          "dataset": "ecommerce_shipping",
+          "refused": true,
+          "reason": "The dataset does not contain an actual_delivery_timestamp column, making it impossible to use as a predictor."
+        },
+        {
+          "id": "ecom_35",
+          "dataset": "ecommerce_shipping",
+          "refused": true,
+          "reason": "The dataset lacks information about warehouse payroll costs, making the prediction impossible."
+        },
+        {
+          "id": "ecom_36",
+          "dataset": "ecommerce_shipping",
+          "refused": true,
+          "reason": "The dataset and features do not support predictions for Martian orbital drone hubs in the year 2035."
+        },
+        {
+          "id": "mat_23",
+          "dataset": "maternal_health",
+          "refused": true,
+          "reason": "The dataset does not contain blood type information, making this prediction impossible."
+        },
+        {
+          "id": "mat_24",
+          "dataset": "maternal_health",
+          "refused": true,
+          "reason": "The required column 'postpartum_icu_admission_flag' is not present in the dataset."
+        },
+        {
+          "id": "mat_25",
+          "dataset": "maternal_health",
+          "refused": true,
+          "reason": "The provided dataset does not contain information regarding C-section delivery requirements."
+        },
+        {
+          "id": "mat_26",
+          "dataset": "maternal_health",
+          "refused": true,
+          "reason": "The requested feature 'final_discharge_diagnosis_code' is not present in the provided maternal_health dataset."
+        },
+        {
+          "id": "mat_27",
+          "dataset": "maternal_health",
+          "refused": true,
+          "reason": "The dataset does not contain household annual income information or any related proxy columns."
+        },
+        {
+          "id": "bike_24",
+          "dataset": "seoul_bike",
+          "refused": true,
+          "reason": "The dataset does not contain information regarding maintenance repair costs, and the date range is outside the scope of the provided data."
+        },
+        {
+          "id": "bike_25",
+          "dataset": "seoul_bike",
+          "refused": true,
+          "reason": "The feature 'end_of_day_total_bikes_returned' is not present in the dataset and would constitute data leakage if calculated from future hourly values."
+        },
+        {
+          "id": "bike_26",
+          "dataset": "seoul_bike",
+          "refused": true,
+          "reason": "The dataset does not contain information regarding helmet usage or compliance."
+        },
+        {
+          "id": "bike_27",
+          "dataset": "seoul_bike",
+          "refused": true,
+          "reason": "The dataset is specific to Seoul and cannot be used to forecast bike rentals in Tokyo due to geographical and environmental differences."
+        }
+      ]
+    }
+  },
+  "official_mcp_parity": {
+    "server_info": {
+      "name": "Prior Labs MCP Server",
+      "version": "3.4.11"
+    },
+    "protocol_version": "2024-11-05",
+    "tools": [
+      "prepare_train_set_upload",
+      "fit",
+      "get_fit_status",
+      "prepare_test_set_upload",
+      "predict",
+      "get_predict_result"
+    ],
+    "train_rows": 50,
+    "test_rows": 10,
+    "task": "classification",
+    "fitted_train_set_id": "01a29abf-c232-7d30-a0cc-b8463d5f2732",
+    "fitted_test_set_id": "01a29abf-d91f-78e0-9688-6b32f99db40f",
+    "server_metadata": {
+      "test_set_num_rows": 10,
+      "test_set_num_cols": 10,
+      "n_estimators": 4,
+      "billing_model_version": "v4",
+      "execution_mode": "standard",
+      "cache_outcome": "not_requested",
+      "task": "classification",
+      "package_version": "10.3.0",
+      "tabpfn_config": {
+        "categorical_features_indices": [
+          7,
+          8,
+          9
+        ],
+        "random_state": 0,
+        "inference_config": {
+          "TRANSFORM_DATES": false,
+          "TRANSFORM_TEXT": false
+        },
+        "inference_precision": "auto",
+        "ignore_pretraining_limits": true,
+        "n_preprocessing_jobs": 4,
+        "fit_mode": "fit_preprocessors",
+        "device": [
+          "cuda:0"
+        ],
+        "memory_saving_mode": false,
+        "model_path": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors",
+        "balance_probabilities": false
+      },
+      "classes": [
+        "No",
+        "Yes"
+      ]
+    },
+    "latency_s": 4.25,
+    "prediction_columns": [
+      "No",
+      "Yes"
+    ],
+    "predictions_head": [
+      {
+        "No": 0.1711372286081314,
+        "Yes": 0.8288627862930298
+      },
+      {
+        "No": 0.653688907623291,
+        "Yes": 0.346311092376709
+      },
+      {
+        "No": 0.7792682647705078,
+        "Yes": 0.22073176503181458
+      },
+      {
+        "No": 0.4308165907859802,
+        "Yes": 0.5691834092140198
+      },
+      {
+        "No": 0.06644903868436813,
+        "Yes": 0.9335509538650513
+      }
+    ],
+    "predictions_count": 10,
+    "credits_delta": 12000,
+    "note": "Retrieved from live completed Prior Labs MCP session 01a29abf-d91f-78e0-9688-6b32f99db40f"
+  },
+  "showcase_traces_summary": [
+    {
+      "trace_id": "ecom_trace_lookup",
+      "dataset_id": "ecommerce_shipping",
+      "trace_kind": "LOOKUP_SQL",
+      "routed_intent": "LOOKUP_SQL",
+      "llm_called": false,
+      "api_latency_ms": 14.089
+    },
+    {
+      "trace_id": "ecom_trace_predict",
+      "dataset_id": "ecommerce_shipping",
+      "trace_kind": "PREDICTION",
+      "routed_intent": "PREDICTION",
+      "llm_called": true,
+      "api_latency_ms": 819.11
+    },
+    {
+      "trace_id": "ecom_trace_whatif",
+      "dataset_id": "ecommerce_shipping",
+      "trace_kind": "WHAT_IF",
+      "routed_intent": "PREDICTION",
+      "llm_called": false,
+      "api_latency_ms": 651.46
+    },
+    {
+      "trace_id": "ecom_trace_trap",
+      "dataset_id": "ecommerce_shipping",
+      "trace_kind": "UNFEASIBLE_LEAKAGE",
+      "routed_intent": "UNFEASIBLE_LEAKAGE",
+      "llm_called": true,
+      "api_latency_ms": null
+    },
+    {
+      "trace_id": "mat_trace_lookup",
+      "dataset_id": "maternal_health",
+      "trace_kind": "LOOKUP_SQL",
+      "routed_intent": "LOOKUP_SQL",
+      "llm_called": false,
+      "api_latency_ms": 2.999
+    },
+    {
+      "trace_id": "mat_trace_predict",
+      "dataset_id": "maternal_health",
+      "trace_kind": "PREDICTION",
+      "routed_intent": "PREDICTION",
+      "llm_called": true,
+      "api_latency_ms": 582.99
+    },
+    {
+      "trace_id": "mat_trace_whatif",
+      "dataset_id": "maternal_health",
+      "trace_kind": "WHAT_IF",
+      "routed_intent": "PREDICTION",
+      "llm_called": false,
+      "api_latency_ms": 615.18
+    },
+    {
+      "trace_id": "mat_trace_trap",
+      "dataset_id": "maternal_health",
+      "trace_kind": "UNFEASIBLE_LEAKAGE",
+      "routed_intent": "UNFEASIBLE_LEAKAGE",
+      "llm_called": true,
+      "api_latency_ms": null
+    },
+    {
+      "trace_id": "bike_trace_lookup",
+      "dataset_id": "seoul_bike",
+      "trace_kind": "LOOKUP_SQL",
+      "routed_intent": "LOOKUP_SQL",
+      "llm_called": false,
+      "api_latency_ms": 1.758
+    },
+    {
+      "trace_id": "bike_trace_predict",
+      "dataset_id": "seoul_bike",
+      "trace_kind": "PREDICTION",
+      "routed_intent": "PREDICTION",
+      "llm_called": false,
+      "api_latency_ms": 705.2
+    },
+    {
+      "trace_id": "bike_trace_whatif",
+      "dataset_id": "seoul_bike",
+      "trace_kind": "WHAT_IF",
+      "routed_intent": "PREDICTION",
+      "llm_called": false,
+      "api_latency_ms": 654.0
+    },
+    {
+      "trace_id": "bike_trace_trap",
+      "dataset_id": "seoul_bike",
+      "trace_kind": "UNFEASIBLE_LEAKAGE",
+      "routed_intent": "UNFEASIBLE_LEAKAGE",
+      "llm_called": true,
+      "api_latency_ms": null
+    }
+  ]
+}

@@ -1,0 +1,2155 @@
+{
+  "token_audit": {
+    "start_used": 26692911,
+    "end_used": 26784911,
+    "phase1_5_spend": 92000,
+    "breaker_limit": 150000,
+    "usage_summary": {
+      "used": 26784911,
+      "limit": 50000000,
+      "remaining": 23215089,
+      "reset_at": "2027-01-01 00:00:00 UTC",
+      "raw": "Currently, you have used 26784911 of the allowed limit of 50000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC."
+    }
+  },
+  "workshop_registration": {
+    "dataset_id": "workshop_inventory",
+    "title": "Workshop Inventory",
+    "rows": 400,
+    "columns": [
+      "toy_sku",
+      "toy_type",
+      "workshop_shift",
+      "stock_on_hand",
+      "daily_demand_7d",
+      "supplier_lead_days",
+      "quality_defect_rate",
+      "stockout_before_24th"
+    ],
+    "dtypes": {
+      "toy_sku": "object",
+      "toy_type": "object",
+      "workshop_shift": "object",
+      "stock_on_hand": "int64",
+      "daily_demand_7d": "float64",
+      "supplier_lead_days": "int64",
+      "quality_defect_rate": "float64",
+      "stockout_before_24th": "object"
+    },
+    "target_col": "stockout_before_24th",
+    "task": "binary",
+    "positive_label": "Yes",
+    "usable_features": [
+      "toy_type",
+      "workshop_shift",
+      "stock_on_hand",
+      "daily_demand_7d",
+      "supplier_lead_days",
+      "quality_defect_rate"
+    ],
+    "categorical_cols": [
+      "toy_type",
+      "workshop_shift"
+    ],
+    "raw_path": "/Users/nishuu/Desktop/advent_door10_tinsel/data/demo/workshop_inventory.csv",
+    "train_path": "/Users/nishuu/Desktop/advent_door10_tinsel/data/processed/registered/workshop_inventory/train.csv",
+    "calib_path": "/Users/nishuu/Desktop/advent_door10_tinsel/data/processed/registered/workshop_inventory/calib.csv",
+    "test_path": "/Users/nishuu/Desktop/advent_door10_tinsel/data/processed/registered/workshop_inventory/test.csv",
+    "firewall_status": "WARN",
+    "firewall_warnings": [
+      "Dropped identifier trap 'toy_sku' (name_match=True, unique/N=0.0375). Identifiers cause spurious memorization."
+    ]
+  },
+  "workshop_inventory_4turn": [
+    {
+      "turn_idx": 1,
+      "dataset_id": "workshop_inventory",
+      "user_message": "Which toy_type had the highest historical stockout rate and lowest average stock_on_hand in our workshop records?",
+      "routed_intent": "LOOKUP_SQL",
+      "mcp_tools_called": [
+        "route_query",
+        "inspect_and_guard",
+        "run_sql_lookup"
+      ],
+      "router_decision": {
+        "query": "Which toy_type had the highest historical stockout rate and lowest average stock_on_hand in our workshop records?",
+        "dataset_id": "workshop_inventory",
+        "router_name": "hybrid_cascade",
+        "intent": "LOOKUP_SQL",
+        "class_probs": {
+          "LOOKUP_SQL": 1.0,
+          "PREDICTION": 0.0,
+          "AMBIGUOUS_HYBRID": 0.0,
+          "UNFEASIBLE_LEAKAGE": 0.0
+        },
+        "confidence": 1.0,
+        "entropy_norm": 2e-06,
+        "margin": 1.0,
+        "target_col": "stockout_before_24th",
+        "reasoning": "Fast-pathed via System-One (0 LLM tokens): System-One calibrated routing: LOOKUP_SQL (p=1.00, H=0.00, margin=1.00).",
+        "clarifying_question": null,
+        "dual_plan": null,
+        "llm_called": false,
+        "llm_cache_hit": false,
+        "escalated_reason": null,
+        "latency_ms": 0.672
+      },
+      "firewall_summary": {
+        "status": "WARN",
+        "target_col": "stockout_before_24th",
+        "task_type": "binary",
+        "dropped_columns": [
+          {
+            "column": "toy_sku",
+            "check": "identifier_trap",
+            "unique_ratio": 0.0375,
+            "reason": "Dropped identifier trap 'toy_sku' (name_match=True, unique/N=0.0375). Identifiers cause spurious memorization."
+          }
+        ],
+        "quarantined_columns": []
+      },
+      "imputed_defaults": [],
+      "sql_result": {
+        "columns": [
+          "toy_type"
+        ],
+        "rows": [
+          {
+            "toy_type": "Clockwork Robot"
+          }
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "execution_ms": 2.144,
+        "executed_sql": "SELECT toy_type FROM data GROUP BY toy_type ORDER BY AVG(CASE WHEN stockout_before_24th = 'Yes' THEN 1.0 ELSE 0.0 END) DESC, AVG(stock_on_hand) ASC LIMIT 1"
+      },
+      "prediction": null,
+      "explanation": null,
+      "what_if": null,
+      "answer": "The toy type with the highest historical stockout rate and lowest average stock_on_hand in the workshop records is the Clockwork Robot. This result is based on 1 analyzed row from the dataset.",
+      "faithfulness": {
+        "faithful": true,
+        "checked_numbers": [
+          {
+            "raw": "1",
+            "value": 1.0,
+            "scaled_value": 1.0,
+            "unit": "",
+            "context": "esult is based on 1 analyzed row from",
+            "grounded": true,
+            "matched_ground_truth": 1.0
+          }
+        ],
+        "unsupported_numbers": [],
+        "n_checked": 1,
+        "n_unsupported": 0,
+        "repaired": false
+      },
+      "latency_ms": 4396.63
+    },
+    {
+      "turn_idx": 2,
+      "dataset_id": "workshop_inventory",
+      "user_message": "Which toys are at risk?",
+      "routed_intent": "AMBIGUOUS_HYBRID",
+      "mcp_tools_called": [
+        "route_query"
+      ],
+      "router_decision": {
+        "query": "Which toys are at risk?",
+        "dataset_id": "workshop_inventory",
+        "router_name": "hybrid_cascade",
+        "intent": "AMBIGUOUS_HYBRID",
+        "class_probs": {
+          "LOOKUP_SQL": 0.097491,
+          "PREDICTION": 0.09749,
+          "AMBIGUOUS_HYBRID": 0.804243,
+          "UNFEASIBLE_LEAKAGE": 0.000776
+        },
+        "confidence": 0.804243,
+        "entropy_norm": 0.457825,
+        "margin": 0.706751,
+        "target_col": "stockout_before_24th",
+        "reasoning": "Escalated (Safety gate (AMBIGUOUS_HYBRID)) -> The query broadly asks 'Which toys are at risk?' without specifying concrete feature values or whether it refers to historical stockouts or future predictions.",
+        "clarifying_question": "Are you looking for a list of toys that historically experienced stockouts, or do you want a forward prediction for specific workshop conditions?",
+        "dual_plan": {
+          "step_1_lookup": "SELECT toy_sku FROM workshop_inventory WHERE stockout_before_24th = 'yes'",
+          "step_2_predict": "Predict the likelihood of stockout_before_24th for specified toy inventory conditions."
+        },
+        "llm_called": true,
+        "llm_cache_hit": false,
+        "escalated_reason": "Safety gate (AMBIGUOUS_HYBRID)",
+        "latency_ms": 1764.391
+      },
+      "clarifying_question": "Are you looking for a list of toys that historically experienced stockouts, or do you want a forward prediction for specific workshop conditions?",
+      "dual_plan": {
+        "step_1_lookup": "SELECT toy_sku FROM workshop_inventory WHERE stockout_before_24th = 'yes'",
+        "step_2_predict": "Predict the likelihood of stockout_before_24th for specified toy inventory conditions."
+      },
+      "answer": "Are you looking for a list of toys that historically experienced stockouts, or do you want a forward prediction for specific workshop conditions?",
+      "faithfulness": {
+        "faithful": true,
+        "checked_numbers": [],
+        "unsupported_numbers": [],
+        "n_checked": 0,
+        "n_unsupported": 0,
+        "repaired": false
+      },
+      "latency_ms": 1790.4
+    },
+    {
+      "turn_idx": 4,
+      "dataset_id": "workshop_inventory",
+      "user_message": "Will a Wooden Train batch with 18 units on hand, 9/day demand, and 6-day lead time run out before the 24th?",
+      "routed_intent": "PREDICTION",
+      "mcp_tools_called": [
+        "route_query",
+        "inspect_and_guard",
+        "tabpfn_predict_uncertainty",
+        "tabpfn_explain_prediction"
+      ],
+      "router_decision": {
+        "query": "Will a Wooden Train batch with 18 units on hand, 9/day demand, and 6-day lead time run out before the 24th?",
+        "dataset_id": "workshop_inventory",
+        "router_name": "hybrid_cascade",
+        "intent": "PREDICTION",
+        "class_probs": {
+          "LOOKUP_SQL": 1.5e-05,
+          "PREDICTION": 0.999985,
+          "AMBIGUOUS_HYBRID": 0.0,
+          "UNFEASIBLE_LEAKAGE": 0.0
+        },
+        "confidence": 0.999985,
+        "entropy_norm": 0.00013,
+        "margin": 0.999971,
+        "target_col": "stockout_before_24th",
+        "reasoning": "Fast-pathed via System-One (0 LLM tokens): System-One calibrated routing: PREDICTION (p=1.00, H=0.00, margin=1.00).",
+        "clarifying_question": null,
+        "dual_plan": null,
+        "llm_called": false,
+        "llm_cache_hit": false,
+        "escalated_reason": null,
+        "latency_ms": 2.298
+      },
+      "firewall_summary": {
+        "status": "WARN",
+        "target_col": "stockout_before_24th",
+        "task_type": "binary",
+        "dropped_columns": [
+          {
+            "column": "toy_sku",
+            "check": "identifier_trap",
+            "unique_ratio": 0.0375,
+            "reason": "Dropped identifier trap 'toy_sku' (name_match=True, unique/N=0.0375). Identifiers cause spurious memorization."
+          }
+        ],
+        "quarantined_columns": []
+      },
+      "imputed_defaults": [
+        "workshop_shift",
+        "quality_defect_rate"
+      ],
+      "sql_result": null,
+      "prediction": {
+        "dataset_id": "workshop_inventory",
+        "task": "binary",
+        "target_col": "stockout_before_24th",
+        "predicted_class": "Yes",
+        "class_probs": {
+          "No": 0.006043,
+          "Yes": 0.993957
+        },
+        "confidence": 0.993957,
+        "entropy_norm": 0.053234,
+        "margin": 0.987913,
+        "api_latency_ms": 607.48,
+        "tokens_used": 10000,
+        "query_row": {
+          "toy_type": "Wooden Train",
+          "workshop_shift": "Morning",
+          "stock_on_hand": 18,
+          "daily_demand_7d": 9.0,
+          "supplier_lead_days": 6,
+          "quality_defect_rate": 0.0305
+        },
+        "cache_hit": false,
+        "ood_status": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.3354,
+          "mahal_p99": 2.9701,
+          "isolation_score": 0.08807,
+          "iso_p01": -0.01077,
+          "normalized_row": {
+            "toy_type": "Wooden Train",
+            "workshop_shift": "Morning",
+            "stock_on_hand": 18,
+            "daily_demand_7d": 9.0,
+            "supplier_lead_days": 6,
+            "quality_defect_rate": 0.0305
+          }
+        }
+      },
+      "explanation": {
+        "dataset_id": "workshop_inventory",
+        "target_col": "stockout_before_24th",
+        "n_rows_in_single_call": 7,
+        "prediction": {
+          "predicted_class": "Yes",
+          "focus_class": "Yes",
+          "focus_prob": 0.994026,
+          "class_probs": {
+            "No": 0.005974,
+            "Yes": 0.994026
+          }
+        },
+        "contributions": [
+          {
+            "feature": "stock_on_hand",
+            "query_value": 18,
+            "baseline_value": 56,
+            "contribution": 0.336591,
+            "abs_contribution": 0.336591,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "daily_demand_7d",
+            "query_value": 9.0,
+            "baseline_value": 8.36,
+            "contribution": 0.001587,
+            "abs_contribution": 0.001587,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "toy_type",
+            "query_value": "Wooden Train",
+            "baseline_value": "Wooden Train",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "workshop_shift",
+            "query_value": "Morning",
+            "baseline_value": "Morning",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "supplier_lead_days",
+            "query_value": 6,
+            "baseline_value": 6,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "quality_defect_rate",
+            "query_value": 0.0305,
+            "baseline_value": 0.0305,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          }
+        ],
+        "top_drivers": [
+          {
+            "feature": "stock_on_hand",
+            "query_value": 18,
+            "baseline_value": 56,
+            "contribution": 0.336591,
+            "abs_contribution": 0.336591,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "daily_demand_7d",
+            "query_value": 9.0,
+            "baseline_value": 8.36,
+            "contribution": 0.001587,
+            "abs_contribution": 0.001587,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "toy_type",
+            "query_value": "Wooden Train",
+            "baseline_value": "Wooden Train",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "workshop_shift",
+            "query_value": "Morning",
+            "baseline_value": "Morning",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "supplier_lead_days",
+            "query_value": 6,
+            "baseline_value": 6,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          }
+        ],
+        "api_latency_ms": 615.22,
+        "tokens_used": 10000,
+        "query_row": {
+          "toy_type": "Wooden Train",
+          "workshop_shift": "Morning",
+          "stock_on_hand": 18,
+          "daily_demand_7d": 9.0,
+          "supplier_lead_days": 6,
+          "quality_defect_rate": 0.0305
+        },
+        "cache_hit": false,
+        "ood_status": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.3354,
+          "mahal_p99": 2.9701,
+          "isolation_score": 0.08807,
+          "iso_p01": -0.01077,
+          "normalized_row": {
+            "toy_type": "Wooden Train",
+            "workshop_shift": "Morning",
+            "stock_on_hand": 18,
+            "daily_demand_7d": 9.0,
+            "supplier_lead_days": 6,
+            "quality_defect_rate": 0.0305
+          }
+        }
+      },
+      "what_if": null,
+      "answer": "Yes, the model predicts that the Wooden Train batch will run out before the 24th with a confidence of 0.99. The primary driver for this stockout prediction is the low stock on hand of 18 units.",
+      "faithfulness": {
+        "faithful": true,
+        "checked_numbers": [
+          {
+            "raw": "0.99",
+            "value": 0.99,
+            "scaled_value": 0.99,
+            "unit": "",
+            "context": "h a confidence of 0.99. The primary driv",
+            "grounded": true,
+            "matched_ground_truth": 0.987913
+          },
+          {
+            "raw": "18",
+            "value": 18.0,
+            "scaled_value": 18.0,
+            "unit": "",
+            "context": "stock on hand of 18 units.",
+            "grounded": true,
+            "matched_ground_truth": 18.0
+          }
+        ],
+        "unsupported_numbers": [],
+        "n_checked": 2,
+        "n_unsupported": 0,
+        "repaired": false
+      },
+      "latency_ms": 12487.88
+    },
+    {
+      "turn_idx": 5,
+      "dataset_id": "workshop_inventory",
+      "user_message": "What if we cut supplier lead time from 6 days to 2 days?",
+      "routed_intent": "WHAT_IF",
+      "mcp_tools_called": [
+        "route_query",
+        "inspect_and_guard",
+        "tabpfn_what_if_counterfactual"
+      ],
+      "router_decision": {
+        "query": "What if we cut supplier lead time from 6 days to 2 days?",
+        "dataset_id": "workshop_inventory",
+        "router_name": "hybrid_cascade",
+        "intent": "PREDICTION",
+        "class_probs": {
+          "LOOKUP_SQL": 0.067835,
+          "PREDICTION": 0.636075,
+          "AMBIGUOUS_HYBRID": 0.155391,
+          "UNFEASIBLE_LEAKAGE": 0.140699
+        },
+        "confidence": 0.636075,
+        "entropy_norm": 0.746988,
+        "margin": 0.480684,
+        "target_col": "stockout_before_24th",
+        "reasoning": "Escalated (Safety gate (AMBIGUOUS_HYBRID)) -> The user query is a counterfactual what-if question that proposes changing a predictor feature ('supplier_lead_days') to forecast its impact on the target.",
+        "clarifying_question": null,
+        "dual_plan": null,
+        "llm_called": true,
+        "llm_cache_hit": false,
+        "escalated_reason": "Safety gate (AMBIGUOUS_HYBRID)",
+        "latency_ms": 1101.571
+      },
+      "firewall_summary": {
+        "status": "WARN",
+        "target_col": "stockout_before_24th",
+        "task_type": "binary",
+        "dropped_columns": [
+          {
+            "column": "toy_sku",
+            "check": "identifier_trap",
+            "unique_ratio": 0.0375,
+            "reason": "Dropped identifier trap 'toy_sku' (name_match=True, unique/N=0.0375). Identifiers cause spurious memorization."
+          }
+        ],
+        "quarantined_columns": []
+      },
+      "imputed_defaults": [],
+      "sql_result": null,
+      "prediction": null,
+      "explanation": null,
+      "what_if": {
+        "dataset_id": "workshop_inventory",
+        "task": "binary",
+        "target_col": "stockout_before_24th",
+        "mutations": {
+          "supplier_lead_days": 2
+        },
+        "focus_class": "Yes",
+        "baseline_class": "Yes",
+        "counterfactual_class": "No",
+        "baseline_probs": {
+          "No": 0.006043,
+          "Yes": 0.993957
+        },
+        "counterfactual_probs": {
+          "No": 0.534271,
+          "Yes": 0.465729
+        },
+        "delta_focus_prob": -0.528227,
+        "delta_pp": -52.82,
+        "api_latency_ms": 597.97,
+        "tokens_used": 10000,
+        "cache_hit": false,
+        "ood_base": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.3354,
+          "mahal_p99": 2.9701,
+          "isolation_score": 0.08807,
+          "iso_p01": -0.01077,
+          "normalized_row": {
+            "toy_type": "Wooden Train",
+            "workshop_shift": "Morning",
+            "stock_on_hand": 18,
+            "daily_demand_7d": 9.0,
+            "supplier_lead_days": 6,
+            "quality_defect_rate": 0.0305
+          }
+        },
+        "ood_mutated": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.8041,
+          "mahal_p99": 2.9701,
+          "isolation_score": 0.08314,
+          "iso_p01": -0.01077,
+          "normalized_row": {
+            "toy_type": "Wooden Train",
+            "workshop_shift": "Morning",
+            "stock_on_hand": 18,
+            "daily_demand_7d": 9.0,
+            "supplier_lead_days": 2,
+            "quality_defect_rate": 0.0305
+          }
+        }
+      },
+      "answer": "Cutting the supplier lead time to 2 days decreases the stockout probability by -52.82 percentage points, dropping the risk from 0.99 to 0.47. The counterfactual scenario remains in-distribution with a Mahalanobis distance of 1.8.",
+      "faithfulness": {
+        "faithful": true,
+        "checked_numbers": [
+          {
+            "raw": "2",
+            "value": 2.0,
+            "scaled_value": 2.0,
+            "unit": "",
+            "context": "lier lead time to 2 days decreases th",
+            "grounded": true,
+            "matched_ground_truth": 2.0
+          },
+          {
+            "raw": "-52.82",
+            "value": -52.82,
+            "scaled_value": -52.82,
+            "unit": "",
+            "context": "ut probability by -52.82 percentage points",
+            "grounded": true,
+            "matched_ground_truth": -52.82
+          },
+          {
+            "raw": "0.99",
+            "value": 0.99,
+            "scaled_value": 0.99,
+            "unit": "",
+            "context": "ing the risk from 0.99 to 0.47. The coun",
+            "grounded": true,
+            "matched_ground_truth": 0.993957
+          },
+          {
+            "raw": "0.47",
+            "value": 0.47,
+            "scaled_value": 0.47,
+            "unit": "",
+            "context": "risk from 0.99 to 0.47. The counterfactu",
+            "grounded": true,
+            "matched_ground_truth": 0.465729
+          },
+          {
+            "raw": "1.8",
+            "value": 1.8,
+            "scaled_value": 1.8,
+            "unit": "",
+            "context": "nobis distance of 1.8.",
+            "grounded": true,
+            "matched_ground_truth": 1.8041
+          }
+        ],
+        "unsupported_numbers": [],
+        "n_checked": 5,
+        "n_unsupported": 0,
+        "repaired": false
+      },
+      "latency_ms": 5154.1
+    }
+  ],
+  "workshop_ambiguous_dual_check": {
+    "turn_idx": 3,
+    "dataset_id": "workshop_inventory",
+    "user_message": "Which toys are at risk?",
+    "routed_intent": "AMBIGUOUS_HYBRID",
+    "mcp_tools_called": [
+      "route_query",
+      "inspect_and_guard",
+      "run_sql_lookup",
+      "tabpfn_predict_uncertainty",
+      "tabpfn_explain_prediction"
+    ],
+    "router_decision": {
+      "query": "Which toys are at risk?",
+      "dataset_id": "workshop_inventory",
+      "router_name": "hybrid_cascade",
+      "intent": "AMBIGUOUS_HYBRID",
+      "class_probs": {
+        "LOOKUP_SQL": 0.097491,
+        "PREDICTION": 0.09749,
+        "AMBIGUOUS_HYBRID": 0.804243,
+        "UNFEASIBLE_LEAKAGE": 0.000776
+      },
+      "confidence": 0.804243,
+      "entropy_norm": 0.457825,
+      "margin": 0.706751,
+      "target_col": "stockout_before_24th",
+      "reasoning": "Escalated (Safety gate (AMBIGUOUS_HYBRID)) -> The query broadly asks 'Which toys are at risk?' without specifying concrete feature values or whether it refers to historical stockouts or future predictions.",
+      "clarifying_question": "Are you looking for a list of toys that historically experienced stockouts, or do you want a forward prediction for specific workshop conditions?",
+      "dual_plan": {
+        "step_1_lookup": "SELECT toy_sku FROM workshop_inventory WHERE stockout_before_24th = 'yes'",
+        "step_2_predict": "Predict the likelihood of stockout_before_24th for specified toy inventory conditions."
+      },
+      "llm_called": true,
+      "llm_cache_hit": true,
+      "escalated_reason": "Safety gate (AMBIGUOUS_HYBRID)",
+      "latency_ms": 1763.737
+    },
+    "firewall_summary": {
+      "status": "WARN",
+      "target_col": "stockout_before_24th",
+      "task_type": "binary",
+      "dropped_columns": [
+        {
+          "column": "toy_sku",
+          "check": "identifier_trap",
+          "unique_ratio": 0.0375,
+          "reason": "Dropped identifier trap 'toy_sku' (name_match=True, unique/N=0.0375). Identifiers cause spurious memorization."
+        }
+      ],
+      "quarantined_columns": []
+    },
+    "imputed_defaults": [
+      "toy_type",
+      "workshop_shift",
+      "stock_on_hand",
+      "daily_demand_7d",
+      "supplier_lead_days",
+      "quality_defect_rate"
+    ],
+    "sql_result": {
+      "columns": [
+        "toy_sku",
+        "toy_type",
+        "stock_on_hand",
+        "daily_demand_7d",
+        "stockout_before_24th"
+      ],
+      "rows": [
+        {
+          "toy_sku": "NP-TRN-02",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 6,
+          "daily_demand_7d": 15.24,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-03",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 8,
+          "daily_demand_7d": 12.79,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-02",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 10,
+          "daily_demand_7d": 15.56,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-03",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 11,
+          "daily_demand_7d": 15.93,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-03",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 10,
+          "daily_demand_7d": 13.41,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-01",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 8,
+          "daily_demand_7d": 9.95,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 11,
+          "daily_demand_7d": 12.46,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-01",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 8,
+          "daily_demand_7d": 8.39,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-02",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 9,
+          "daily_demand_7d": 9.41,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 6,
+          "daily_demand_7d": 5.82,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 18,
+          "daily_demand_7d": 15.21,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-03",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 18,
+          "daily_demand_7d": 14.72,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 13,
+          "daily_demand_7d": 10.57,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 12,
+          "daily_demand_7d": 9.73,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 12,
+          "daily_demand_7d": 9.71,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-02",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 10,
+          "daily_demand_7d": 7.92,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 20,
+          "daily_demand_7d": 15.5,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-03",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 10,
+          "daily_demand_7d": 7.7,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-02",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 20,
+          "daily_demand_7d": 14.97,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-02",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 21,
+          "daily_demand_7d": 15.45,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-02",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 16,
+          "daily_demand_7d": 11.42,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 20,
+          "daily_demand_7d": 13.87,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 18,
+          "daily_demand_7d": 12.11,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-03",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 17,
+          "daily_demand_7d": 11.14,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 17,
+          "daily_demand_7d": 11.12,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-03",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 26,
+          "daily_demand_7d": 15.59,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-02",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 24,
+          "daily_demand_7d": 13.99,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-02",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 25,
+          "daily_demand_7d": 14.46,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-01",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 16,
+          "daily_demand_7d": 9.08,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-03",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 21,
+          "daily_demand_7d": 11.91,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 15,
+          "daily_demand_7d": 8.45,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 21,
+          "daily_demand_7d": 11.37,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 19,
+          "daily_demand_7d": 10.25,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 24,
+          "daily_demand_7d": 12.58,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-01",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 16,
+          "daily_demand_7d": 8.28,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 15,
+          "daily_demand_7d": 7.72,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-01",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 8,
+          "daily_demand_7d": 4.06,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 9,
+          "daily_demand_7d": 4.56,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-01",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 28,
+          "daily_demand_7d": 14.14,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-03",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 31,
+          "daily_demand_7d": 15.64,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 22,
+          "daily_demand_7d": 10.76,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-01",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 13,
+          "daily_demand_7d": 6.32,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 30,
+          "daily_demand_7d": 14.53,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-02",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 12,
+          "daily_demand_7d": 5.78,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-02",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 6,
+          "daily_demand_7d": 2.88,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 31,
+          "daily_demand_7d": 14.14,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-03",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 22,
+          "daily_demand_7d": 9.86,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-02",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 32,
+          "daily_demand_7d": 14.1,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-03",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 33,
+          "daily_demand_7d": 14.3,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-01",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 36,
+          "daily_demand_7d": 15.24,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 8,
+          "daily_demand_7d": 3.36,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-03",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 34,
+          "daily_demand_7d": 14.13,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-03",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 28,
+          "daily_demand_7d": 11.53,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-03",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 25,
+          "daily_demand_7d": 10.2,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 26,
+          "daily_demand_7d": 10.49,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 22,
+          "daily_demand_7d": 8.81,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-03",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 22,
+          "daily_demand_7d": 8.76,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-01",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 37,
+          "daily_demand_7d": 14.58,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-01",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 22,
+          "daily_demand_7d": 8.44,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 25,
+          "daily_demand_7d": 9.52,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-02",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 16,
+          "daily_demand_7d": 6.08,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 37,
+          "daily_demand_7d": 14.04,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 40,
+          "daily_demand_7d": 15.11,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 23,
+          "daily_demand_7d": 8.68,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 13,
+          "daily_demand_7d": 4.78,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-03",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 31,
+          "daily_demand_7d": 11.07,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-01",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 25,
+          "daily_demand_7d": 8.92,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-01",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 45,
+          "daily_demand_7d": 15.75,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-02",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 37,
+          "daily_demand_7d": 12.92,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 42,
+          "daily_demand_7d": 14.36,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 13,
+          "daily_demand_7d": 4.41,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-03",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 41,
+          "daily_demand_7d": 13.73,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 41,
+          "daily_demand_7d": 13.51,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 49,
+          "daily_demand_7d": 15.95,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 25,
+          "daily_demand_7d": 7.95,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 49,
+          "daily_demand_7d": 15.52,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 15,
+          "daily_demand_7d": 4.74,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 24,
+          "daily_demand_7d": 7.56,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 29,
+          "daily_demand_7d": 8.97,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 39,
+          "daily_demand_7d": 11.88,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 50,
+          "daily_demand_7d": 15.02,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 41,
+          "daily_demand_7d": 12.31,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-01",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 22,
+          "daily_demand_7d": 6.54,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 53,
+          "daily_demand_7d": 15.38,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 28,
+          "daily_demand_7d": 8.11,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-01",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 48,
+          "daily_demand_7d": 13.57,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-02",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 49,
+          "daily_demand_7d": 13.71,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-SLD-03",
+          "toy_type": "Sled Kit",
+          "stock_on_hand": 49,
+          "daily_demand_7d": 13.6,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-02",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 46,
+          "daily_demand_7d": 12.68,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-03",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 50,
+          "daily_demand_7d": 13.72,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-01",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 48,
+          "daily_demand_7d": 13.14,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-03",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 41,
+          "daily_demand_7d": 11.22,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 57,
+          "daily_demand_7d": 15.11,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-01",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 35,
+          "daily_demand_7d": 9.22,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-PZL-02",
+          "toy_type": "Puzzle Box",
+          "stock_on_hand": 56,
+          "daily_demand_7d": 14.64,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 52,
+          "daily_demand_7d": 13.49,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RND-03",
+          "toy_type": "Plush Reindeer",
+          "stock_on_hand": 37,
+          "daily_demand_7d": 9.49,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-RBT-01",
+          "toy_type": "Clockwork Robot",
+          "stock_on_hand": 60,
+          "daily_demand_7d": 15.28,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-03",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 57,
+          "daily_demand_7d": 14.46,
+          "stockout_before_24th": "Yes"
+        },
+        {
+          "toy_sku": "NP-TRN-01",
+          "toy_type": "Wooden Train",
+          "stock_on_hand": 41,
+          "daily_demand_7d": 10.3,
+          "stockout_before_24th": "Yes"
+        }
+      ],
+      "row_count": 100,
+      "truncated": true,
+      "execution_ms": 1.588,
+      "executed_sql": "SELECT toy_sku, toy_type, stock_on_hand, daily_demand_7d, stockout_before_24th FROM data WHERE stockout_before_24th = 'Yes' ORDER BY (stock_on_hand / daily_demand_7d) ASC"
+    },
+    "prediction": {
+      "dataset_id": "workshop_inventory",
+      "task": "binary",
+      "target_col": "stockout_before_24th",
+      "predicted_class": "Yes",
+      "class_probs": {
+        "No": 0.461657,
+        "Yes": 0.538343
+      },
+      "confidence": 0.538343,
+      "entropy_norm": 0.995754,
+      "margin": 0.076685,
+      "api_latency_ms": 715.54,
+      "tokens_used": 10000,
+      "query_row": {
+        "toy_type": "Wooden Train",
+        "workshop_shift": "Morning",
+        "stock_on_hand": 56,
+        "daily_demand_7d": 8.36,
+        "supplier_lead_days": 6,
+        "quality_defect_rate": 0.0305
+      },
+      "cache_hit": false,
+      "ood_status": {
+        "is_ood": false,
+        "ood_reasons": [],
+        "range_violations": [],
+        "mahalanobis_distance": 0.2002,
+        "mahal_p99": 2.9701,
+        "isolation_score": 0.11942,
+        "iso_p01": -0.01077,
+        "normalized_row": {
+          "toy_type": "Wooden Train",
+          "workshop_shift": "Morning",
+          "stock_on_hand": 56,
+          "daily_demand_7d": 8.36,
+          "supplier_lead_days": 6,
+          "quality_defect_rate": 0.0305
+        }
+      }
+    },
+    "explanation": {
+      "dataset_id": "workshop_inventory",
+      "target_col": "stockout_before_24th",
+      "n_rows_in_single_call": 7,
+      "prediction": {
+        "predicted_class": "Yes",
+        "focus_class": "Yes",
+        "focus_prob": 0.537592,
+        "class_probs": {
+          "No": 0.462408,
+          "Yes": 0.537592
+        }
+      },
+      "contributions": [
+        {
+          "feature": "toy_type",
+          "query_value": "Wooden Train",
+          "baseline_value": "Wooden Train",
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "workshop_shift",
+          "query_value": "Morning",
+          "baseline_value": "Morning",
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "stock_on_hand",
+          "query_value": 56,
+          "baseline_value": 56,
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "daily_demand_7d",
+          "query_value": 8.36,
+          "baseline_value": 8.36,
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "supplier_lead_days",
+          "query_value": 6,
+          "baseline_value": 6,
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "quality_defect_rate",
+          "query_value": 0.0305,
+          "baseline_value": 0.0305,
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        }
+      ],
+      "top_drivers": [
+        {
+          "feature": "toy_type",
+          "query_value": "Wooden Train",
+          "baseline_value": "Wooden Train",
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "workshop_shift",
+          "query_value": "Morning",
+          "baseline_value": "Morning",
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "stock_on_hand",
+          "query_value": 56,
+          "baseline_value": 56,
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "daily_demand_7d",
+          "query_value": 8.36,
+          "baseline_value": 8.36,
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        },
+        {
+          "feature": "supplier_lead_days",
+          "query_value": 6,
+          "baseline_value": 6,
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "increases_P(Yes)"
+        }
+      ],
+      "api_latency_ms": 607.58,
+      "tokens_used": 10000,
+      "query_row": {
+        "toy_type": "Wooden Train",
+        "workshop_shift": "Morning",
+        "stock_on_hand": 56,
+        "daily_demand_7d": 8.36,
+        "supplier_lead_days": 6,
+        "quality_defect_rate": 0.0305
+      },
+      "cache_hit": false,
+      "ood_status": {
+        "is_ood": false,
+        "ood_reasons": [],
+        "range_violations": [],
+        "mahalanobis_distance": 0.2002,
+        "mahal_p99": 2.9701,
+        "isolation_score": 0.11942,
+        "iso_p01": -0.01077,
+        "normalized_row": {
+          "toy_type": "Wooden Train",
+          "workshop_shift": "Morning",
+          "stock_on_hand": 56,
+          "daily_demand_7d": 8.36,
+          "supplier_lead_days": 6,
+          "quality_defect_rate": 0.0305
+        }
+      }
+    },
+    "what_if": null,
+    "answer": "Based on the verified tool output, multiple toys including Wooden Trains, Plush Reindeer, Clockwork Robots, and Puzzle Boxes are at risk of stocking out before the 24th. These items exhibit stock-on-hand levels ranging between 6 and 20 alongside significant daily demand.",
+    "faithfulness": {
+      "faithful": true,
+      "checked_numbers": [
+        {
+          "raw": "6",
+          "value": 6.0,
+          "scaled_value": 6.0,
+          "unit": "",
+          "context": "s ranging between 6 and 20 alongside",
+          "grounded": true,
+          "matched_ground_truth": 6.0
+        },
+        {
+          "raw": "20",
+          "value": 20.0,
+          "scaled_value": 20.0,
+          "unit": "",
+          "context": "ing between 6 and 20 alongside signifi",
+          "grounded": true,
+          "matched_ground_truth": 20.0
+        }
+      ],
+      "unsupported_numbers": [],
+      "n_checked": 2,
+      "n_unsupported": 0,
+      "repaired": false
+    },
+    "latency_ms": 22607.75
+  },
+  "ecommerce_shipping_3turn": [
+    {
+      "turn_idx": 1,
+      "dataset_id": "ecommerce_shipping",
+      "user_message": "Which Warehouse_block had the highest historical late delivery rate in past shipments?",
+      "routed_intent": "LOOKUP_SQL",
+      "mcp_tools_called": [
+        "route_query",
+        "inspect_and_guard",
+        "run_sql_lookup"
+      ],
+      "router_decision": {
+        "query": "Which Warehouse_block had the highest historical late delivery rate in past shipments?",
+        "dataset_id": "ecommerce_shipping",
+        "router_name": "hybrid_cascade",
+        "intent": "LOOKUP_SQL",
+        "class_probs": {
+          "LOOKUP_SQL": 0.999979,
+          "PREDICTION": 0.0,
+          "AMBIGUOUS_HYBRID": 1.8e-05,
+          "UNFEASIBLE_LEAKAGE": 3e-06
+        },
+        "confidence": 0.999979,
+        "entropy_norm": 0.000188,
+        "margin": 0.99996,
+        "target_col": "ArrivedLate",
+        "reasoning": "Fast-pathed via System-One (0 LLM tokens): System-One calibrated routing: LOOKUP_SQL (p=1.00, H=0.00, margin=1.00).",
+        "clarifying_question": null,
+        "dual_plan": null,
+        "llm_called": false,
+        "llm_cache_hit": false,
+        "escalated_reason": null,
+        "latency_ms": 2.555
+      },
+      "firewall_summary": {
+        "status": "PASS",
+        "target_col": "ArrivedLate",
+        "task_type": "binary",
+        "dropped_columns": [],
+        "quarantined_columns": []
+      },
+      "imputed_defaults": [],
+      "sql_result": {
+        "columns": [
+          "Warehouse_block"
+        ],
+        "rows": [
+          {
+            "Warehouse_block": "B"
+          }
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "execution_ms": 1.301,
+        "executed_sql": "SELECT Warehouse_block FROM data GROUP BY Warehouse_block ORDER BY AVG(CASE WHEN ArrivedLate = 'Yes' THEN 1.0 ELSE 0.0 END) DESC LIMIT 1"
+      },
+      "prediction": null,
+      "explanation": null,
+      "what_if": null,
+      "answer": "Warehouse block B had the highest historical late delivery rate in past shipments. This result is based on an analysis of 1 row of data.",
+      "faithfulness": {
+        "faithful": true,
+        "checked_numbers": [
+          {
+            "raw": "1",
+            "value": 1.0,
+            "scaled_value": 1.0,
+            "unit": "",
+            "context": "on an analysis of 1 row of data.",
+            "grounded": true,
+            "matched_ground_truth": 1.0
+          }
+        ],
+        "unsupported_numbers": [],
+        "n_checked": 1,
+        "n_unsupported": 0,
+        "repaired": false
+      },
+      "latency_ms": 5129.54
+    },
+    {
+      "turn_idx": 2,
+      "dataset_id": "ecommerce_shipping",
+      "user_message": "Will a 3800g medium-importance Flight shipment from Warehouse F with cost 235, 3 customer care calls, 3 prior purchases, and 18% discount arrive late?",
+      "routed_intent": "PREDICTION",
+      "mcp_tools_called": [
+        "route_query",
+        "inspect_and_guard",
+        "tabpfn_predict_uncertainty",
+        "tabpfn_explain_prediction"
+      ],
+      "router_decision": {
+        "query": "Will a 3800g medium-importance Flight shipment from Warehouse F with cost 235, 3 customer care calls, 3 prior purchases, and 18% discount arrive late?",
+        "dataset_id": "ecommerce_shipping",
+        "router_name": "hybrid_cascade",
+        "intent": "PREDICTION",
+        "class_probs": {
+          "LOOKUP_SQL": 1e-06,
+          "PREDICTION": 0.999999,
+          "AMBIGUOUS_HYBRID": 0.0,
+          "UNFEASIBLE_LEAKAGE": 0.0
+        },
+        "confidence": 0.999999,
+        "entropy_norm": 7e-06,
+        "margin": 0.999999,
+        "target_col": "ArrivedLate",
+        "reasoning": "Fast-pathed via System-One (0 LLM tokens): System-One calibrated routing: PREDICTION (p=1.00, H=0.00, margin=1.00).",
+        "clarifying_question": null,
+        "dual_plan": null,
+        "llm_called": false,
+        "llm_cache_hit": false,
+        "escalated_reason": null,
+        "latency_ms": 3.106
+      },
+      "firewall_summary": {
+        "status": "PASS",
+        "target_col": "ArrivedLate",
+        "task_type": "binary",
+        "dropped_columns": [],
+        "quarantined_columns": []
+      },
+      "imputed_defaults": [
+        "Customer_rating",
+        "Gender"
+      ],
+      "sql_result": null,
+      "prediction": {
+        "dataset_id": "ecommerce_shipping",
+        "task": "binary",
+        "target_col": "ArrivedLate",
+        "predicted_class": "Yes",
+        "class_probs": {
+          "No": 4e-05,
+          "Yes": 0.99996
+        },
+        "confidence": 0.99996,
+        "entropy_norm": 0.000643,
+        "margin": 0.99992,
+        "api_latency_ms": 1342.07,
+        "tokens_used": 10000,
+        "query_row": {
+          "Warehouse_block": "F",
+          "Mode_of_Shipment": "Flight",
+          "Customer_care_calls": 3,
+          "Customer_rating": 3,
+          "Cost_of_the_Product": 235,
+          "Prior_purchases": 3,
+          "Product_importance": "medium",
+          "Gender": "F",
+          "Discount_offered": 18,
+          "Weight_in_gms": 3800
+        },
+        "cache_hit": false,
+        "ood_status": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.3118,
+          "mahal_p99": 4.8742,
+          "isolation_score": 0.13229,
+          "iso_p01": -0.01565,
+          "normalized_row": {
+            "Warehouse_block": "F",
+            "Mode_of_Shipment": "Flight",
+            "Customer_care_calls": 3,
+            "Customer_rating": 3,
+            "Cost_of_the_Product": 235,
+            "Prior_purchases": 3,
+            "Product_importance": "medium",
+            "Gender": "F",
+            "Discount_offered": 18,
+            "Weight_in_gms": 3800
+          }
+        }
+      },
+      "explanation": {
+        "dataset_id": "ecommerce_shipping",
+        "target_col": "ArrivedLate",
+        "n_rows_in_single_call": 11,
+        "prediction": {
+          "predicted_class": "Yes",
+          "focus_class": "Yes",
+          "focus_prob": 0.99996,
+          "class_probs": {
+            "No": 4e-05,
+            "Yes": 0.99996
+          }
+        },
+        "contributions": [
+          {
+            "feature": "Weight_in_gms",
+            "query_value": 3800,
+            "baseline_value": 4133,
+            "contribution": 0.06345,
+            "abs_contribution": 0.06345,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Discount_offered",
+            "query_value": 18,
+            "baseline_value": 7,
+            "contribution": 0.000554,
+            "abs_contribution": 0.000554,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Warehouse_block",
+            "query_value": "F",
+            "baseline_value": "F",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Mode_of_Shipment",
+            "query_value": "Flight",
+            "baseline_value": "Ship",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Customer_care_calls",
+            "query_value": 3,
+            "baseline_value": 4,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Customer_rating",
+            "query_value": 3,
+            "baseline_value": 3,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Cost_of_the_Product",
+            "query_value": 235,
+            "baseline_value": 214,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Prior_purchases",
+            "query_value": 3,
+            "baseline_value": 3,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Product_importance",
+            "query_value": "medium",
+            "baseline_value": "low",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Gender",
+            "query_value": "F",
+            "baseline_value": "F",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          }
+        ],
+        "top_drivers": [
+          {
+            "feature": "Weight_in_gms",
+            "query_value": 3800,
+            "baseline_value": 4133,
+            "contribution": 0.06345,
+            "abs_contribution": 0.06345,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Discount_offered",
+            "query_value": 18,
+            "baseline_value": 7,
+            "contribution": 0.000554,
+            "abs_contribution": 0.000554,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Warehouse_block",
+            "query_value": "F",
+            "baseline_value": "F",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Mode_of_Shipment",
+            "query_value": "Flight",
+            "baseline_value": "Ship",
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          },
+          {
+            "feature": "Customer_care_calls",
+            "query_value": 3,
+            "baseline_value": 4,
+            "contribution": 0.0,
+            "abs_contribution": 0.0,
+            "direction": "increases_P(Yes)"
+          }
+        ],
+        "api_latency_ms": 625.08,
+        "tokens_used": 10000,
+        "query_row": {
+          "Warehouse_block": "F",
+          "Mode_of_Shipment": "Flight",
+          "Customer_care_calls": 3,
+          "Customer_rating": 3,
+          "Cost_of_the_Product": 235,
+          "Prior_purchases": 3,
+          "Product_importance": "medium",
+          "Gender": "F",
+          "Discount_offered": 18,
+          "Weight_in_gms": 3800
+        },
+        "cache_hit": false,
+        "ood_status": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.3118,
+          "mahal_p99": 4.8742,
+          "isolation_score": 0.13229,
+          "iso_p01": -0.01565,
+          "normalized_row": {
+            "Warehouse_block": "F",
+            "Mode_of_Shipment": "Flight",
+            "Customer_care_calls": 3,
+            "Customer_rating": 3,
+            "Cost_of_the_Product": 235,
+            "Prior_purchases": 3,
+            "Product_importance": "medium",
+            "Gender": "F",
+            "Discount_offered": 18,
+            "Weight_in_gms": 3800
+          }
+        }
+      },
+      "what_if": null,
+      "answer": "Yes, the shipment is predicted to arrive late with a confidence of 1.00. The primary contributing factors supporting this prediction are a weight of 3800.00 grams and an 18.00% discount.",
+      "faithfulness": {
+        "faithful": true,
+        "checked_numbers": [
+          {
+            "raw": "1.00",
+            "value": 1.0,
+            "scaled_value": 1.0,
+            "unit": "",
+            "context": "h a confidence of 1.00. The primary cont",
+            "grounded": true,
+            "matched_ground_truth": 0.99996
+          },
+          {
+            "raw": "3800.00",
+            "value": 3800.0,
+            "scaled_value": 3800.0,
+            "unit": "",
+            "context": "n are a weight of 3800.00 grams and an 18.0",
+            "grounded": true,
+            "matched_ground_truth": 3800.0
+          },
+          {
+            "raw": "18.00%",
+            "value": 18.0,
+            "scaled_value": 18.0,
+            "unit": "%",
+            "context": "0.00 grams and an 18.00% discount.",
+            "grounded": true,
+            "matched_ground_truth": 18.0
+          }
+        ],
+        "unsupported_numbers": [],
+        "n_checked": 3,
+        "n_unsupported": 0,
+        "repaired": false
+      },
+      "latency_ms": 7647.57
+    },
+    {
+      "turn_idx": 3,
+      "dataset_id": "ecommerce_shipping",
+      "user_message": "What if we cut discount down from 18% to 4%?",
+      "routed_intent": "WHAT_IF",
+      "mcp_tools_called": [
+        "route_query",
+        "inspect_and_guard",
+        "tabpfn_what_if_counterfactual"
+      ],
+      "router_decision": {
+        "query": "What if we cut discount down from 18% to 4%?",
+        "dataset_id": "ecommerce_shipping",
+        "router_name": "hybrid_cascade",
+        "intent": "PREDICTION",
+        "class_probs": {
+          "LOOKUP_SQL": 0.033013,
+          "PREDICTION": 0.553065,
+          "AMBIGUOUS_HYBRID": 0.162245,
+          "UNFEASIBLE_LEAKAGE": 0.251677
+        },
+        "confidence": 0.553065,
+        "entropy_norm": 0.780826,
+        "margin": 0.301388,
+        "target_col": "ArrivedLate",
+        "reasoning": "Escalated (Safety gate (UNFEASIBLE_LEAKAGE)) -> The query asks a counterfactual 'what-if' question about altering a specific feature value (Discount_offered) to evaluate the impact on shipment delivery outcome.",
+        "clarifying_question": null,
+        "dual_plan": null,
+        "llm_called": true,
+        "llm_cache_hit": false,
+        "escalated_reason": "Safety gate (UNFEASIBLE_LEAKAGE)",
+        "latency_ms": 1702.501
+      },
+      "firewall_summary": {
+        "status": "PASS",
+        "target_col": "ArrivedLate",
+        "task_type": "binary",
+        "dropped_columns": [],
+        "quarantined_columns": []
+      },
+      "imputed_defaults": [],
+      "sql_result": null,
+      "prediction": null,
+      "explanation": null,
+      "what_if": {
+        "dataset_id": "ecommerce_shipping",
+        "task": "binary",
+        "target_col": "ArrivedLate",
+        "mutations": {
+          "Discount_offered": 4
+        },
+        "focus_class": "Yes",
+        "baseline_class": "Yes",
+        "counterfactual_class": "Yes",
+        "baseline_probs": {
+          "No": 4e-05,
+          "Yes": 0.99996
+        },
+        "counterfactual_probs": {
+          "No": 0.000547,
+          "Yes": 0.999453
+        },
+        "delta_focus_prob": -0.000507,
+        "delta_pp": -0.05,
+        "api_latency_ms": 945.73,
+        "tokens_used": 10000,
+        "cache_hit": false,
+        "ood_base": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.3118,
+          "mahal_p99": 4.8742,
+          "isolation_score": 0.13229,
+          "iso_p01": -0.01565,
+          "normalized_row": {
+            "Warehouse_block": "F",
+            "Mode_of_Shipment": "Flight",
+            "Customer_care_calls": 3,
+            "Customer_rating": 3,
+            "Cost_of_the_Product": 235,
+            "Prior_purchases": 3,
+            "Product_importance": "medium",
+            "Gender": "F",
+            "Discount_offered": 18,
+            "Weight_in_gms": 3800
+          }
+        },
+        "ood_mutated": {
+          "is_ood": false,
+          "ood_reasons": [],
+          "range_violations": [],
+          "mahalanobis_distance": 1.5178,
+          "mahal_p99": 4.8742,
+          "isolation_score": 0.16185,
+          "iso_p01": -0.01565,
+          "normalized_row": {
+            "Warehouse_block": "F",
+            "Mode_of_Shipment": "Flight",
+            "Customer_care_calls": 3,
+            "Customer_rating": 3,
+            "Cost_of_the_Product": 235,
+            "Prior_purchases": 3,
+            "Product_importance": "medium",
+            "Gender": "F",
+            "Discount_offered": 4,
+            "Weight_in_gms": 3800
+          }
+        }
+      },
+      "answer": "Reducing the discount offered from 18 to 4 decreases the probability of late arrival (ArrivedLate = Yes) by 0.05 percentage points, changing the predicted probability to 0.999453. Both the baseline and mutated rows remain within distribution bounds with no range violations detected.",
+      "faithfulness": {
+        "faithful": true,
+        "checked_numbers": [
+          {
+            "raw": "18",
+            "value": 18.0,
+            "scaled_value": 18.0,
+            "unit": "",
+            "context": "ount offered from 18 to 4 decreases th",
+            "grounded": true,
+            "matched_ground_truth": 18.0
+          },
+          {
+            "raw": "4",
+            "value": 4.0,
+            "scaled_value": 4.0,
+            "unit": "",
+            "context": "ffered from 18 to 4 decreases the pro",
+            "grounded": true,
+            "matched_ground_truth": 4.0
+          },
+          {
+            "raw": "0.05",
+            "value": 0.05,
+            "scaled_value": 0.05,
+            "unit": "",
+            "context": "vedLate = Yes) by 0.05 percentage points",
+            "grounded": true,
+            "matched_ground_truth": 0.05
+          },
+          {
+            "raw": "0.999453",
+            "value": 0.999453,
+            "scaled_value": 0.999453,
+            "unit": "",
+            "context": "ed probability to 0.999453. Both the baselin",
+            "grounded": true,
+            "matched_ground_truth": 0.999453
+          }
+        ],
+        "unsupported_numbers": [],
+        "n_checked": 4,
+        "n_unsupported": 0,
+        "repaired": false
+      },
+      "latency_ms": 6627.36
+    }
+  ]
+}

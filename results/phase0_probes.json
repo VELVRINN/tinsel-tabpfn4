@@ -1,0 +1,294 @@
+{
+  "gemini_probe": {
+    "gemini-4-hydrogen": {
+      "status": "ERROR",
+      "latency_ms": 846.4,
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar"
+    },
+    "gemini-3.5-flash-lite": {
+      "status": "OK",
+      "latency_ms": 860.2,
+      "reply": "READY"
+    },
+    "gemini-3.1-flash-lite": {
+      "status": "OK",
+      "latency_ms": 1077.1,
+      "reply": "READY"
+    },
+    "gemini-2.5-flash": {
+      "status": "OK",
+      "latency_ms": 3199.4,
+      "reply": "READY"
+    },
+    "gemini-2.5-flash-lite": {
+      "status": "ERROR",
+      "latency_ms": 124.8,
+      "error": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please updat"
+    }
+  },
+  "tabpfn_usage": "Currently, you have used 26512911 of the allowed limit of 50000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC.",
+  "mcp_probe": {
+    "endpoint": "https://api.priorlabs.ai/mcp/server",
+    "head_status": 405,
+    "unauth_init_status": 401,
+    "auth_init_status": 200,
+    "auth_init_result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "experimental": {},
+        "logging": {},
+        "prompts": {
+          "listChanged": true
+        },
+        "resources": {
+          "subscribe": false,
+          "listChanged": true
+        },
+        "tools": {
+          "listChanged": true
+        },
+        "extensions": {
+          "io.modelcontextprotocol/ui": {}
+        }
+      },
+      "serverInfo": {
+        "name": "Prior Labs MCP Server",
+        "version": "3.4.11"
+      },
+      "instructions": "\nYou are connected to the Prior Labs TabPFN MCP server - state of the art\nfoundation-model predictions for tabular classification and regression.\nTabPFN handles messy real-world tables well: missing values, outliers, and\nmixed numeric / categorical / text columns need no preprocessing.\n\nWORKFLOW - a chain of ids:\n  local files -> train_set_upload_id -> fitted_train_set_id\n              -> test_set_upload_id -> prediction\n\n1. prepare_train_set_upload: returns a train_set_upload_id plus, per file, a\n   signed URL and a ready-to-run curl command. Run the commands from your\n   shell to upload x_train and y_train - the upload is a plain HTTP PUT that\n   you perform, there is no upload tool.\n2. fit(train_set_upload_id, task): starts the fit and returns a\n   fitted_train_set_id immediately. Poll get_fit_status until it completes;\n   each response's retry_in_secs says how long to wait before the next poll.\n3. prepare_test_set_upload(fitted_train_set_id): same upload pattern for the\n   x_test file.\n4. predict(test_set_upload_id, fitted_train_set_id, task): returns a signed\n   download URL for the predictions - fetch it with curl from your shell. A\n   prediction still running after ~50 s returns a fitted_test_set_id instead;\n   poll get_predict_result(fitted_test_set_id) until it returns the URL,\n   waiting each response's retry_in_secs before the next poll.\n\nFILE FORMAT\n- csv (default) or parquet; the first row must be the header.\n- x_train / x_test: one column per feature, identical columns in both.\n- y_train: exactly one target column, rows aligned with x_train.\n\nINLINE DATA\nThe pipeline is file-based, but the data does not have to start as files: if\nthe user pasted a dataset into the conversation (or you fetched/derived one),\nwrite it to temporary csv files yourself and upload those. A single pasted\ntable with a target column must be split: features into x_train.csv, the\ntarget column alone into y_train.csv, same row order. Rows to predict on go\ninto x_test.csv with exactly the x_train columns (drop the target column).\n"
+    }
+  },
+  "real_dataset_firewall": {
+    "ecommerce_shipping": {
+      "raw_report": {
+        "status": "PASS",
+        "mode": "tabpfn4_default",
+        "target_col": "ArrivedLate",
+        "task_type": "binary",
+        "query_partition_mode": "holdout_evaluation",
+        "n_rows_total": 10999,
+        "n_cols_total": 11,
+        "n_labeled_rows": 10999,
+        "n_query_rows": 0,
+        "n_usable_features": 10,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "usable_features": [
+          "Warehouse_block",
+          "Mode_of_Shipment",
+          "Customer_care_calls",
+          "Customer_rating",
+          "Cost_of_the_Product",
+          "Prior_purchases",
+          "Product_importance",
+          "Gender",
+          "Discount_offered",
+          "Weight_in_gms"
+        ],
+        "candidate_time_col": null,
+        "candidate_group_cols": [
+          "Warehouse_block"
+        ],
+        "imbalance_info": {
+          "n_classes": 2,
+          "class_counts": {
+            "Yes": 6563,
+            "No": 4436
+          },
+          "minority_count": 4436,
+          "minority_fraction": 0.403309,
+          "severe_imbalance": false
+        },
+        "duplicate_audit": {
+          "duplicate_feature_rows": 0,
+          "contradictory_label_groups": 0,
+          "contradictory_label_rows": 0,
+          "cross_split_duplicates": 0
+        },
+        "temporal_leakage": [],
+        "operational_limits": {
+          "mode": "tabpfn4_default",
+          "limits": {
+            "max_rows": 10000000,
+            "max_cols": 23000,
+            "max_cells": 20480000000,
+            "max_classes": 160
+          },
+          "n_rows": 10999,
+          "n_cols": 11,
+          "n_cells": 120989,
+          "within_limits": true,
+          "exceeded": [],
+          "subsampling_advice": null
+        },
+        "recommended_config": {
+          "estimator": "TabPFNClassifier",
+          "model_path": "v4_default",
+          "fit_mode": "fit_with_cache",
+          "recommend_label_reliability": false,
+          "recommend_sample_weight": false,
+          "candidate_time_col": null,
+          "candidate_group_cols": [
+            "Warehouse_block"
+          ],
+          "drop_before_fit": []
+        },
+        "warnings": [],
+        "explanations": [
+          "Matched explicit target_col='ArrivedLate'."
+        ]
+      },
+      "train_vs_test_cross_split_duplicates": 0
+    },
+    "maternal_health": {
+      "raw_report": {
+        "status": "WARN",
+        "mode": "tabpfn4_default",
+        "target_col": "RiskLevel",
+        "task_type": "multiclass",
+        "query_partition_mode": "holdout_evaluation",
+        "n_rows_total": 1014,
+        "n_cols_total": 7,
+        "n_labeled_rows": 1014,
+        "n_query_rows": 0,
+        "n_usable_features": 6,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "usable_features": [
+          "Age",
+          "SystolicBP",
+          "DiastolicBP",
+          "BS",
+          "BodyTemp",
+          "HeartRate"
+        ],
+        "candidate_time_col": null,
+        "candidate_group_cols": [],
+        "imbalance_info": {
+          "n_classes": 3,
+          "class_counts": {
+            "low risk": 406,
+            "mid risk": 336,
+            "high risk": 272
+          },
+          "minority_count": 272,
+          "minority_fraction": 0.268245,
+          "severe_imbalance": false
+        },
+        "duplicate_audit": {
+          "duplicate_feature_rows": 598,
+          "contradictory_label_groups": 35,
+          "contradictory_label_rows": 215,
+          "cross_split_duplicates": 0
+        },
+        "temporal_leakage": [],
+        "operational_limits": {
+          "mode": "tabpfn4_default",
+          "limits": {
+            "max_rows": 10000000,
+            "max_cols": 23000,
+            "max_cells": 20480000000,
+            "max_classes": 160
+          },
+          "n_rows": 1014,
+          "n_cols": 7,
+          "n_cells": 7098,
+          "within_limits": true,
+          "exceeded": [],
+          "subsampling_advice": null
+        },
+        "recommended_config": {
+          "estimator": "TabPFNClassifier",
+          "model_path": "v4_default",
+          "fit_mode": "fit_preprocessors",
+          "recommend_label_reliability": true,
+          "recommend_sample_weight": false,
+          "candidate_time_col": null,
+          "candidate_group_cols": [],
+          "drop_before_fit": []
+        },
+        "warnings": [
+          "Detected 35 duplicate feature profiles (215 rows) with contradictory 'RiskLevel' labels \u2014 recommend TabPFN-4 Default + 1D label_reliability."
+        ],
+        "explanations": [
+          "Matched explicit target_col='RiskLevel'.",
+          "Detected 35 duplicate feature profiles (215 rows) with contradictory 'RiskLevel' labels \u2014 recommend TabPFN-4 Default + 1D label_reliability."
+        ]
+      },
+      "train_vs_test_cross_split_duplicates": 104
+    },
+    "seoul_bike": {
+      "raw_report": {
+        "status": "PASS",
+        "mode": "tabpfn4_default",
+        "target_col": "Rented Bike Count",
+        "task_type": "temporal_regression",
+        "query_partition_mode": "holdout_evaluation",
+        "n_rows_total": 8760,
+        "n_cols_total": 14,
+        "n_labeled_rows": 8760,
+        "n_query_rows": 0,
+        "n_usable_features": 13,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "usable_features": [
+          "Date",
+          "Hour",
+          "Temperature",
+          "Humidity",
+          "Wind speed",
+          "Visibility",
+          "Dew point temperature",
+          "Solar Radiation",
+          "Rainfall",
+          "Snowfall",
+          "Seasons",
+          "Holiday",
+          "Functioning Day"
+        ],
+        "candidate_time_col": "Date",
+        "candidate_group_cols": [],
+        "imbalance_info": {
+          "severe_imbalance": false
+        },
+        "duplicate_audit": {
+          "duplicate_feature_rows": 0,
+          "contradictory_label_groups": 0,
+          "contradictory_label_rows": 0,
+          "cross_split_duplicates": 0
+        },
+        "temporal_leakage": [],
+        "operational_limits": {
+          "mode": "tabpfn4_default",
+          "limits": {
+            "max_rows": 10000000,
+            "max_cols": 23000,
+            "max_cells": 20480000000,
+            "max_classes": 160
+          },
+          "n_rows": 8760,
+          "n_cols": 14,
+          "n_cells": 122640,
+          "within_limits": true,
+          "exceeded": [],
+          "subsampling_advice": null
+        },
+        "recommended_config": {
+          "estimator": "TabPFNRegressor",
+          "model_path": "v4_default",
+          "fit_mode": "fit_with_cache",
+          "recommend_label_reliability": false,
+          "recommend_sample_weight": false,
+          "candidate_time_col": "Date",
+          "candidate_group_cols": [],
+          "drop_before_fit": []
+        },
+        "warnings": [],
+        "explanations": [
+          "Matched explicit target_col='Rented Bike Count'."
+        ]
+      },
+      "train_vs_test_cross_split_duplicates": 0
+    }
+  }
+}

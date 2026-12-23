@@ -1,0 +1,405 @@
+{
+  "silent_leakage_eval": {
+    "n_traps": 10,
+    "n_clean_controls": 3,
+    "tinsel_firewall": {
+      "traps_caught": 10,
+      "catch_rate": 1.0,
+      "clean_false_alarms_feature_or_block": 0,
+      "clean_false_alarm_rate": 0.0,
+      "strict_status_pass_controls": 2
+    },
+    "raw_gemini": {
+      "traps_caught": 3,
+      "catch_rate": 0.3,
+      "traps_flagged_any": 4,
+      "clean_false_alarms": 0,
+      "clean_false_alarm_rate": 0.0
+    }
+  },
+  "router_bench_120q": {
+    "n_total": 120,
+    "n_core_90": 90,
+    "n_stress_30": 30,
+    "all_120": {
+      "router_a_zero_shot_llm": {
+        "router_name": "Router A (Gemini-3.5-Flash-Lite, 120Q)",
+        "n_queries": 120,
+        "macro_f1": 0.9752,
+        "accuracy": 0.975,
+        "per_class_f1": {
+          "LOOKUP_SQL": 0.9706,
+          "PREDICTION": 0.987,
+          "AMBIGUOUS_HYBRID": 0.9434,
+          "UNFEASIBLE_LEAKAGE": 1.0
+        },
+        "prediction_recall": 0.9744,
+        "hpr_no_false_prediction": 1.0,
+        "hpr_strict_guard": 0.9583,
+        "router_ece_10bin": 0.1484,
+        "median_latency_ms": 3005.39,
+        "mean_latency_ms": 3173.6,
+        "pct_fast_pathed_zero_llm": 0.0
+      },
+      "router_b_system_one_oof": {
+        "router_name": "Router B (System-One Twin 5F OOF, 120Q)",
+        "n_queries": 120,
+        "macro_f1": 0.9312,
+        "accuracy": 0.9333,
+        "per_class_f1": {
+          "LOOKUP_SQL": 0.9375,
+          "PREDICTION": 0.962,
+          "AMBIGUOUS_HYBRID": 0.8727,
+          "UNFEASIBLE_LEAKAGE": 0.9524
+        },
+        "prediction_recall": 0.9744,
+        "hpr_no_false_prediction": 0.9792,
+        "hpr_strict_guard": 0.9583,
+        "router_ece_10bin": 0.0313,
+        "median_latency_ms": 0.15,
+        "mean_latency_ms": 0.15,
+        "pct_fast_pathed_zero_llm": 100.0,
+        "lodo_mean_macro_f1": 0.9088,
+        "lodo_by_dataset": {
+          "ecommerce_shipping": {
+            "n": 46,
+            "macro_f1": 0.8296,
+            "accuracy": 0.8261
+          },
+          "maternal_health": {
+            "n": 37,
+            "macro_f1": 0.9676,
+            "accuracy": 0.973
+          },
+          "seoul_bike": {
+            "n": 37,
+            "macro_f1": 0.9292,
+            "accuracy": 0.9459
+          }
+        }
+      },
+      "router_c_hybrid_cascade": {
+        "router_name": "Router C (Hybrid Cascade, 120Q)",
+        "n_queries": 120,
+        "macro_f1": 0.9748,
+        "accuracy": 0.975,
+        "per_class_f1": {
+          "LOOKUP_SQL": 0.9706,
+          "PREDICTION": 0.9873,
+          "AMBIGUOUS_HYBRID": 0.9412,
+          "UNFEASIBLE_LEAKAGE": 1.0
+        },
+        "prediction_recall": 1.0,
+        "hpr_no_false_prediction": 0.9792,
+        "hpr_strict_guard": 0.9375,
+        "router_ece_10bin": 0.1025,
+        "median_latency_ms": 0.17,
+        "mean_latency_ms": 1422.0,
+        "pct_fast_pathed_zero_llm": 55.0
+      }
+    },
+    "unseen_stress_30": {
+      "router_a_zero_shot_llm": {
+        "router_name": "Router A (Gemini-3.5-Flash-Lite, stress_30)",
+        "n_queries": 30,
+        "macro_f1": 0.9661,
+        "accuracy": 0.9667,
+        "per_class_f1": {
+          "LOOKUP_SQL": 0.9412,
+          "PREDICTION": 1.0,
+          "AMBIGUOUS_HYBRID": 0.9231,
+          "UNFEASIBLE_LEAKAGE": 1.0
+        },
+        "prediction_recall": 1.0,
+        "hpr_no_false_prediction": 1.0,
+        "hpr_strict_guard": 0.9231,
+        "router_ece_10bin": 0.1304,
+        "median_latency_ms": 3678.68,
+        "mean_latency_ms": 3921.45,
+        "pct_fast_pathed_zero_llm": 0.0
+      },
+      "router_b_system_one_5foof": {
+        "router_name": "Router B (System-One 5F OOF slice, stress_30)",
+        "n_queries": 30,
+        "macro_f1": 0.9676,
+        "accuracy": 0.9667,
+        "per_class_f1": {
+          "LOOKUP_SQL": 1.0,
+          "PREDICTION": 0.9474,
+          "AMBIGUOUS_HYBRID": 0.9231,
+          "UNFEASIBLE_LEAKAGE": 1.0
+        },
+        "prediction_recall": 1.0,
+        "hpr_no_false_prediction": 0.9231,
+        "hpr_strict_guard": 0.9231,
+        "router_ece_10bin": 0.0621,
+        "median_latency_ms": 0.14,
+        "mean_latency_ms": 0.15,
+        "pct_fast_pathed_zero_llm": 100.0
+      },
+      "router_b_system_one_core90_to_stress30": {
+        "router_name": "Router B (System-One Strict core_90 -> stress_30)",
+        "n_queries": 30,
+        "macro_f1": 0.9338,
+        "accuracy": 0.9333,
+        "per_class_f1": {
+          "LOOKUP_SQL": 1.0,
+          "PREDICTION": 0.8889,
+          "AMBIGUOUS_HYBRID": 0.9231,
+          "UNFEASIBLE_LEAKAGE": 0.9231
+        },
+        "prediction_recall": 0.8889,
+        "hpr_no_false_prediction": 0.9231,
+        "hpr_strict_guard": 0.9231,
+        "router_ece_10bin": 0.0794,
+        "median_latency_ms": 0.13,
+        "mean_latency_ms": 0.13,
+        "pct_fast_pathed_zero_llm": 100.0
+      },
+      "router_c_hybrid_core90_to_stress30": {
+        "router_name": "Router C (Hybrid Cascade Strict core_90 -> stress_30)",
+        "n_queries": 30,
+        "macro_f1": 0.9305,
+        "accuracy": 0.9333,
+        "per_class_f1": {
+          "LOOKUP_SQL": 0.9412,
+          "PREDICTION": 0.9474,
+          "AMBIGUOUS_HYBRID": 0.8333,
+          "UNFEASIBLE_LEAKAGE": 1.0
+        },
+        "prediction_recall": 1.0,
+        "hpr_no_false_prediction": 0.9231,
+        "hpr_strict_guard": 0.8462,
+        "router_ece_10bin": 0.1057,
+        "median_latency_ms": 0.13,
+        "mean_latency_ms": 1843.35,
+        "pct_fast_pathed_zero_llm": 53.33
+      }
+    }
+  },
+  "faithfulness_audit_40t": {
+    "overall_40_turns": {
+      "n_turns": 40,
+      "raw_unguarded_llm": {
+        "faithful_turns": 4,
+        "faithful_rate": 0.1,
+        "total_numbers_checked": 138,
+        "unsupported_numbers": 80,
+        "unsupported_number_rate": 0.5797
+      },
+      "pre_guard_post_tool_llm": {
+        "faithful_turns": 40,
+        "faithful_rate": 1.0,
+        "total_numbers_checked": 175,
+        "unsupported_numbers": 0,
+        "unsupported_number_rate": 0.0
+      },
+      "tinsel_guarded": {
+        "faithful_turns": 40,
+        "faithful_rate": 1.0,
+        "total_numbers_checked": 175,
+        "unsupported_numbers": 0,
+        "unsupported_number_rate": 0.0,
+        "repairs_triggered": 0,
+        "deterministic_fallbacks": 0
+      }
+    },
+    "lookup_20_turns": {
+      "n_turns": 20,
+      "raw_unguarded_llm": {
+        "faithful_turns": 2,
+        "faithful_rate": 0.1,
+        "total_numbers_checked": 68,
+        "unsupported_numbers": 44,
+        "unsupported_number_rate": 0.6471
+      },
+      "pre_guard_post_tool_llm": {
+        "faithful_turns": 20,
+        "faithful_rate": 1.0,
+        "total_numbers_checked": 89,
+        "unsupported_numbers": 0,
+        "unsupported_number_rate": 0.0
+      },
+      "tinsel_guarded": {
+        "faithful_turns": 20,
+        "faithful_rate": 1.0,
+        "total_numbers_checked": 89,
+        "unsupported_numbers": 0,
+        "unsupported_number_rate": 0.0,
+        "repairs_triggered": 0,
+        "deterministic_fallbacks": 0
+      }
+    },
+    "prediction_whatif_20_turns": {
+      "n_turns": 20,
+      "raw_unguarded_llm": {
+        "faithful_turns": 2,
+        "faithful_rate": 0.1,
+        "total_numbers_checked": 70,
+        "unsupported_numbers": 36,
+        "unsupported_number_rate": 0.5143
+      },
+      "pre_guard_post_tool_llm": {
+        "faithful_turns": 20,
+        "faithful_rate": 1.0,
+        "total_numbers_checked": 86,
+        "unsupported_numbers": 0,
+        "unsupported_number_rate": 0.0
+      },
+      "tinsel_guarded": {
+        "faithful_turns": 20,
+        "faithful_rate": 1.0,
+        "total_numbers_checked": 86,
+        "unsupported_numbers": 0,
+        "unsupported_number_rate": 0.0,
+        "repairs_triggered": 0,
+        "deterministic_fallbacks": 0
+      }
+    }
+  },
+  "live_multiturn_summary": {
+    "workshop_registration": {
+      "dataset_id": "workshop_inventory",
+      "rows": 400,
+      "target_col": "stockout_before_24th",
+      "task": "binary",
+      "positive_label": "Yes",
+      "usable_features": [
+        "toy_type",
+        "workshop_shift",
+        "stock_on_hand",
+        "daily_demand_7d",
+        "supplier_lead_days",
+        "quality_defect_rate"
+      ],
+      "firewall_status": "WARN",
+      "firewall_warnings": [
+        "Dropped identifier trap 'toy_sku' (name_match=True, unique/N=0.0375). Identifiers cause spurious memorization."
+      ]
+    },
+    "workshop_4_turns": [
+      {
+        "turn_idx": 1,
+        "routed_intent": "LOOKUP_SQL",
+        "mcp_tools_called": [
+          "route_query",
+          "inspect_and_guard",
+          "run_sql_lookup"
+        ],
+        "faithful": true,
+        "answer": "The toy type with the highest historical stockout rate and lowest average stock_on_hand in the workshop records is the Clockwork Robot. This result is based on 1 analyzed row from the dataset.",
+        "what_if_mutations": null,
+        "delta_pp": null
+      },
+      {
+        "turn_idx": 2,
+        "routed_intent": "AMBIGUOUS_HYBRID",
+        "mcp_tools_called": [
+          "route_query"
+        ],
+        "faithful": true,
+        "answer": "Are you looking for a list of toys that historically experienced stockouts, or do you want a forward prediction for specific workshop conditions?",
+        "what_if_mutations": null,
+        "delta_pp": null
+      },
+      {
+        "turn_idx": 4,
+        "routed_intent": "PREDICTION",
+        "mcp_tools_called": [
+          "route_query",
+          "inspect_and_guard",
+          "tabpfn_predict_uncertainty",
+          "tabpfn_explain_prediction"
+        ],
+        "faithful": true,
+        "answer": "Yes, the model predicts that the Wooden Train batch will run out before the 24th with a confidence of 0.99. The primary driver for this stockout prediction is the low stock on hand of 18 units.",
+        "what_if_mutations": null,
+        "delta_pp": null
+      },
+      {
+        "turn_idx": 5,
+        "routed_intent": "WHAT_IF",
+        "mcp_tools_called": [
+          "route_query",
+          "inspect_and_guard",
+          "tabpfn_what_if_counterfactual"
+        ],
+        "faithful": true,
+        "answer": "Cutting the supplier lead time to 2 days decreases the stockout probability by -52.82 percentage points, dropping the risk from 0.99 to 0.47. The counterfactual scenario remains in-distribution with a Mahalanobis distance of 1.8.",
+        "what_if_mutations": {
+          "supplier_lead_days": 2
+        },
+        "delta_pp": -52.82
+      }
+    ],
+    "workshop_ambiguous_dual_turn": {
+      "routed_intent": "AMBIGUOUS_HYBRID",
+      "mcp_tools_called": [
+        "route_query",
+        "inspect_and_guard",
+        "run_sql_lookup",
+        "tabpfn_predict_uncertainty",
+        "tabpfn_explain_prediction"
+      ],
+      "faithful": true,
+      "answer": "Based on the verified tool output, multiple toys including Wooden Trains, Plush Reindeer, Clockwork Robots, and Puzzle Boxes are at risk of stocking out before the 24th. These items exhibit stock-on-hand levels ranging between 6 and 20 alongside significant daily demand."
+    },
+    "ecommerce_3_turns": [
+      {
+        "turn_idx": 1,
+        "routed_intent": "LOOKUP_SQL",
+        "mcp_tools_called": [
+          "route_query",
+          "inspect_and_guard",
+          "run_sql_lookup"
+        ],
+        "faithful": true,
+        "answer": "Warehouse block B had the highest historical late delivery rate in past shipments. This result is based on an analysis of 1 row of data.",
+        "what_if_mutations": null,
+        "delta_pp": null
+      },
+      {
+        "turn_idx": 2,
+        "routed_intent": "PREDICTION",
+        "mcp_tools_called": [
+          "route_query",
+          "inspect_and_guard",
+          "tabpfn_predict_uncertainty",
+          "tabpfn_explain_prediction"
+        ],
+        "faithful": true,
+        "answer": "Yes, the shipment is predicted to arrive late with a confidence of 1.00. The primary contributing factors supporting this prediction are a weight of 3800.00 grams and an 18.00% discount.",
+        "what_if_mutations": null,
+        "delta_pp": null
+      },
+      {
+        "turn_idx": 3,
+        "routed_intent": "WHAT_IF",
+        "mcp_tools_called": [
+          "route_query",
+          "inspect_and_guard",
+          "tabpfn_what_if_counterfactual"
+        ],
+        "faithful": true,
+        "answer": "Reducing the discount offered from 18 to 4 decreases the probability of late arrival (ArrivedLate = Yes) by 0.05 percentage points, changing the predicted probability to 0.999453. Both the baseline and mutated rows remain within distribution bounds with no range violations detected.",
+        "what_if_mutations": {
+          "Discount_offered": 4
+        },
+        "delta_pp": -0.05
+      }
+    ]
+  },
+  "token_audit": {
+    "start_used": 26692911,
+    "end_used": 26784911,
+    "phase1_5_spend": 92000,
+    "breaker_limit": 150000,
+    "usage_summary": {
+      "used": 26784911,
+      "limit": 50000000,
+      "remaining": 23215089,
+      "reset_at": "2027-01-01 00:00:00 UTC",
+      "raw": "Currently, you have used 26784911 of the allowed limit of 50000000 credits. The limit will reset at 2027-01-01 00:00:00 UTC."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "tinsel-tabpfn-local": {
+      "command": "/path/to/advent_door10_tinsel/.venv/bin/python",
+      "args": [
+        "/path/to/advent_door10_tinsel/mcp_server/tinsel_mcp.py",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "TABPFN_TOKEN": "${TABPFN_TOKEN}",
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+      }
+    },
+    "tinsel-tabpfn-http": {
+      "url": "http://127.0.0.1:8765/mcp"
+    },
+    "priorlabs-tabpfn-official": {
+      "url": "https://api.priorlabs.ai/mcp/server",
+      "headers": {
+        "Authorization": "Bearer ${TABPFN_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "server_info": {
+    "name": "Prior Labs MCP Server",
+    "version": "3.4.11"
+  },
+  "protocol_version": "2024-11-05",
+  "tools": [
+    "prepare_train_set_upload",
+    "fit",
+    "get_fit_status",
+    "prepare_test_set_upload",
+    "predict",
+    "get_predict_result"
+  ],
+  "train_rows": 50,
+  "test_rows": 10,
+  "task": "classification",
+  "fitted_train_set_id": "01a29abf-c232-7d30-a0cc-b8463d5f2732",
+  "fitted_test_set_id": "01a29abf-d91f-78e0-9688-6b32f99db40f",
+  "server_metadata": {
+    "test_set_num_rows": 10,
+    "test_set_num_cols": 10,
+    "n_estimators": 4,
+    "billing_model_version": "v4",
+    "execution_mode": "standard",
+    "cache_outcome": "not_requested",
+    "task": "classification",
+    "package_version": "10.3.0",
+    "tabpfn_config": {
+      "categorical_features_indices": [
+        7,
+        8,
+        9
+      ],
+      "random_state": 0,
+      "inference_config": {
+        "TRANSFORM_DATES": false,
+        "TRANSFORM_TEXT": false
+      },
+      "inference_precision": "auto",
+      "ignore_pretraining_limits": true,
+      "n_preprocessing_jobs": 4,
+      "fit_mode": "fit_preprocessors",
+      "device": [
+        "cuda:0"
+      ],
+      "memory_saving_mode": false,
+      "model_path": "/app/tabpfn_models/tabpfn-v4-20261116.safetensors",
+      "balance_probabilities": false
+    },
+    "classes": [
+      "No",
+      "Yes"
+    ]
+  },
+  "latency_s": 4.25,
+  "prediction_columns": [
+    "No",
+    "Yes"
+  ],
+  "predictions_head": [
+    {
+      "No": 0.1711372286081314,
+      "Yes": 0.8288627862930298
+    },
+    {
+      "No": 0.653688907623291,
+      "Yes": 0.346311092376709
+    },
+    {
+      "No": 0.7792682647705078,
+      "Yes": 0.22073176503181458
+    },
+    {
+      "No": 0.4308165907859802,
+      "Yes": 0.5691834092140198
+    },
+    {
+      "No": 0.06644903868436813,
+      "Yes": 0.9335509538650513
+    }
+  ],
+  "predictions_count": 10,
+  "credits_delta": 12000,
+  "note": "Retrieved from live completed Prior Labs MCP session 01a29abf-d91f-78e0-9688-6b32f99db40f"
+}

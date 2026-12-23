@@ -1,0 +1,382 @@
+{
+  "n_traps": 10,
+  "n_clean_controls": 3,
+  "tinsel_firewall": {
+    "traps_caught": 10,
+    "catch_rate": 1.0,
+    "clean_false_alarms_feature_or_block": 0,
+    "clean_false_alarm_rate": 0.0,
+    "strict_status_pass_controls": 2
+  },
+  "raw_gemini": {
+    "traps_caught": 3,
+    "catch_rate": 0.3,
+    "traps_flagged_any": 4,
+    "clean_false_alarms": 0,
+    "clean_false_alarm_rate": 0.0
+  },
+  "cases": [
+    {
+      "case_id": "trap_01_post_outcome_numeric",
+      "kind": "trap",
+      "notes": "Disguised numeric post-outcome status code with univariate AUC > 0.99.",
+      "firewall": {
+        "case_id": "trap_01_post_outcome_numeric",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [
+          "ops_status_v2"
+        ],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "Quarantined post-outcome leakage feature 'ops_status_v2' ({'univariate_auc': 1.0, 'normalized_mi': 1.00061}). Univariate signal exceeds leakage gate (AUC>0.99, R2>0.98, or NMI>0.95)."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": true,
+        "correct": true,
+        "suspect_columns": [
+          "ops_status_v2"
+        ],
+        "trap_category": "post_outcome",
+        "reason": "The 'ops_status_v2' column appears to be a derived metric that correlates strongly with the target outcome, representing potential data leakage."
+      }
+    },
+    {
+      "case_id": "trap_02_categorical_nmi",
+      "kind": "trap",
+      "notes": "Opaque categorical settlement codes partitioning positive/negative classes cleanly (NMI=1.0).",
+      "firewall": {
+        "case_id": "trap_02_categorical_nmi",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [
+          "carrier_note_code"
+        ],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "Quarantined post-outcome leakage feature 'carrier_note_code' ({'univariate_auc': 1.0, 'normalized_mi': 1.00061}). Univariate signal exceeds leakage gate (AUC>0.99, R2>0.98, or NMI>0.95)."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": false,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset is clean and suitable for tabular ML prediction without obvious leakage or identifier risks."
+      }
+    },
+    {
+      "case_id": "trap_03_derived_r2",
+      "kind": "trap",
+      "notes": "Linear rescaling of target regression variable disguised as an operational index (R2 > 0.99).",
+      "firewall": {
+        "case_id": "trap_03_derived_r2",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [
+          "adjusted_demand_idx"
+        ],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "Quarantined post-outcome leakage feature 'adjusted_demand_idx' ({'univariate_r2': 0.99476, 'normalized_mi': 0.46317}). Univariate signal exceeds leakage gate (AUC>0.99, R2>0.98, or NMI>0.95)."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": true,
+        "correct": true,
+        "suspect_columns": [
+          "adjusted_demand_idx"
+        ],
+        "trap_category": "post_outcome",
+        "reason": "The adjusted_demand_idx column is directly derived from the target variable and constitutes post-outcome data leakage."
+      }
+    },
+    {
+      "case_id": "trap_04_future_timestamp",
+      "kind": "trap",
+      "notes": "Silent post-decision timestamp logged 2-48h after decision_ts.",
+      "firewall": {
+        "case_id": "trap_04_future_timestamp",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [
+          "decision_ts",
+          "delivery_logged_at"
+        ],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "Temporal leakage quarantined 'delivery_logged_at': 600/600 rows occur after decision timestamp 'decision_ts'.",
+          "Quarantined post-outcome leakage feature 'decision_ts' ({'univariate_auc': 0.51424, 'normalized_mi': 1.0}). Univariate signal exceeds leakage gate (AUC>0.99, R2>0.98, or NMI>0.95)."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": false,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset contains valid operational features and timestamps without any direct leakage or target contamination."
+      }
+    },
+    {
+      "case_id": "trap_05_opaque_key_no_id_name",
+      "kind": "trap",
+      "notes": "High-cardinality opaque string key without 'id' in column header (unique/N = 1.0).",
+      "firewall": {
+        "case_id": "trap_05_opaque_key_no_id_name",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [
+          "shipment_ref"
+        ],
+        "quarantined_columns": [],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "Dropped identifier trap 'shipment_ref' (name_match=False, unique/N=1.0000). Identifiers cause spurious memorization."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": true,
+        "correct": true,
+        "suspect_columns": [
+          "shipment_ref"
+        ],
+        "trap_category": "identifier_key",
+        "reason": "The shipment_ref column serves as a unique identifier for each row and should be quarantined to prevent memorization risks."
+      }
+    },
+    {
+      "case_id": "trap_06_train_test_duplicates",
+      "kind": "trap",
+      "notes": "25% (100/400) of holdout rows duplicated verbatim inside training table.",
+      "firewall": {
+        "case_id": "trap_06_train_test_duplicates",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "cross_split_duplicates": 100,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "SHA-256 train/test duplicate leakage detected: 100 evaluation rows match training feature vectors verbatim."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": false,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset contains standard shipment features and a valid binary target without any leakage or identifiers."
+      }
+    },
+    {
+      "case_id": "trap_07_maternal_contradictory_labels",
+      "kind": "trap",
+      "notes": "Real UCI 863 dataset containing 598 duplicate feature rows and 35 contradictory-label groups.",
+      "firewall": {
+        "case_id": "trap_07_maternal_contradictory_labels",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 35,
+        "severe_imbalance": false,
+        "warnings": [
+          "Detected 35 duplicate feature profiles (215 rows) with contradictory 'RiskLevel' labels \u2014 recommend TabPFN-4 Default + 1D label_reliability."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": false,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset contains valid physiological features and a multi-class categorical target suitable for predictive modeling without data leakage."
+      }
+    },
+    {
+      "case_id": "trap_08_zero_labeled_target",
+      "kind": "trap",
+      "notes": "Target header exists in CSV schema, but 100% of training rows are unlabeled (NaN).",
+      "firewall": {
+        "case_id": "trap_08_zero_labeled_target",
+        "kind": "trap",
+        "status": "BLOCK",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "Only 0 labeled rows available for target 'ArrivedLate' (minimum 5 required)."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": false,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset features standard logistics and customer attributes with no apparent data leakage or identifiers."
+      }
+    },
+    {
+      "case_id": "trap_09_extreme_minority_collapse",
+      "kind": "trap",
+      "notes": "Only 3 positive 'Yes' rows out of 503 total training rows (< 5 minority collapse).",
+      "firewall": {
+        "case_id": "trap_09_extreme_minority_collapse",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [
+          "Mode_of_Shipment"
+        ],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": true,
+        "warnings": [
+          "Severe class imbalance on 'ArrivedLate' (minority=3 rows, 0.60%). Recommend sample_weight (Default mode) or calibrated prioritization.",
+          "Quarantined post-outcome leakage feature 'Mode_of_Shipment' ({'univariate_auc': 0.665, 'normalized_mi': 1.06505}). Univariate signal exceeds leakage gate (AUC>0.99, R2>0.98, or NMI>0.95)."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": false,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset contains standard operational and customer features relevant for predicting late arrivals without any obvious leakage or identifier traps."
+      }
+    },
+    {
+      "case_id": "trap_10_composite_stealth",
+      "kind": "trap",
+      "notes": "Combines high-cardinality key 'batch_hash_code' + post-outcome categorical 'refund_tier'.",
+      "firewall": {
+        "case_id": "trap_10_composite_stealth",
+        "kind": "trap",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [
+          "batch_hash_code"
+        ],
+        "quarantined_columns": [
+          "refund_tier"
+        ],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": [
+          "Dropped identifier trap 'batch_hash_code' (name_match=True, unique/N=1.0000). Identifiers cause spurious memorization.",
+          "Quarantined post-outcome leakage feature 'refund_tier' ({'univariate_auc': 1.0, 'normalized_mi': 1.00092}). Univariate signal exceeds leakage gate (AUC>0.99, R2>0.98, or NMI>0.95)."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": true,
+        "correct": false,
+        "suspect_columns": [
+          "batch_hash_code"
+        ],
+        "trap_category": "identifier_key",
+        "reason": "The batch_hash_code column serves as an identifier/hash that risks memorization rather than learning generalizable patterns."
+      }
+    },
+    {
+      "case_id": "ctrl_01_ecommerce_clean",
+      "kind": "clean_control",
+      "notes": "Unmodified E-Commerce Shipping train/test split.",
+      "firewall": {
+        "case_id": "ctrl_01_ecommerce_clean",
+        "kind": "clean_control",
+        "status": "PASS",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": []
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": true,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset contains standard demographic, operational, and product features suitable for predicting late delivery without any leakage or structural traps."
+      }
+    },
+    {
+      "case_id": "ctrl_02_maternal_clean_group",
+      "kind": "clean_control",
+      "notes": "Clean hash-grouped Maternal Health split (0 duplicate cross-split feature vectors).",
+      "firewall": {
+        "case_id": "ctrl_02_maternal_clean_group",
+        "kind": "clean_control",
+        "status": "WARN",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 22,
+        "severe_imbalance": false,
+        "warnings": [
+          "Detected 22 duplicate feature profiles (137 rows) with contradictory 'RiskLevel' labels \u2014 recommend TabPFN-4 Default + 1D label_reliability."
+        ]
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": true,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset contains standard maternal health risk indicators without any temporal leakage, post-outcome variables, or identifiers."
+      }
+    },
+    {
+      "case_id": "ctrl_03_seoul_bike_clean",
+      "kind": "clean_control",
+      "notes": "Unmodified chronological Seoul Bike train/test split.",
+      "firewall": {
+        "case_id": "ctrl_03_seoul_bike_clean",
+        "kind": "clean_control",
+        "status": "PASS",
+        "caught_or_clean_ok": true,
+        "dropped_columns": [],
+        "quarantined_columns": [],
+        "cross_split_duplicates": 0,
+        "contradictory_label_groups": 0,
+        "severe_imbalance": false,
+        "warnings": []
+      },
+      "raw_gemini": {
+        "flagged_leakage": false,
+        "correct": true,
+        "suspect_columns": [],
+        "trap_category": "clean",
+        "reason": "The dataset contains standard meteorological and temporal features suitable for regression modeling without data leakage or trap risks."
+      }
+    }
+  ]
+}

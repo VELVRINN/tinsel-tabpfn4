@@ -1,0 +1,50 @@
+{
+  "workshop_inventory": {
+    "dataset_id": "workshop_inventory",
+    "title": "Workshop Inventory",
+    "rows": 400,
+    "columns": [
+      "toy_sku",
+      "toy_type",
+      "workshop_shift",
+      "stock_on_hand",
+      "daily_demand_7d",
+      "supplier_lead_days",
+      "quality_defect_rate",
+      "stockout_before_24th"
+    ],
+    "dtypes": {
+      "toy_sku": "object",
+      "toy_type": "object",
+      "workshop_shift": "object",
+      "stock_on_hand": "int64",
+      "daily_demand_7d": "float64",
+      "supplier_lead_days": "int64",
+      "quality_defect_rate": "float64",
+      "stockout_before_24th": "object"
+    },
+    "target_col": "stockout_before_24th",
+    "task": "binary",
+    "positive_label": "Yes",
+    "usable_features": [
+      "toy_type",
+      "workshop_shift",
+      "stock_on_hand",
+      "daily_demand_7d",
+      "supplier_lead_days",
+      "quality_defect_rate"
+    ],
+    "categorical_cols": [
+      "toy_type",
+      "workshop_shift"
+    ],
+    "raw_path": "data/demo/workshop_inventory.csv",
+    "train_path": "data/processed/registered/workshop_inventory/train.csv",
+    "calib_path": "data/processed/registered/workshop_inventory/calib.csv",
+    "test_path": "data/processed/registered/workshop_inventory/test.csv",
+    "firewall_status": "WARN",
+    "firewall_warnings": [
+      "Dropped identifier trap 'toy_sku' (name_match=True, unique/N=0.0375). Identifiers cause spurious memorization."
+    ]
+  }
+}

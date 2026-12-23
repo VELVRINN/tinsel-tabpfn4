@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "datasets": {
+    "ecommerce_shipping": {
+      "title": "E-Commerce Shipping Data",
+      "source_id": "OpenML 46924",
+      "downloaded_url": "https://openml.org/data/v1/download/22125235/E-CommereShippingData.arff",
+      "raw_csv_path": "data/raw/ecommerce_shipping.csv",
+      "raw_csv_sha256": "fc265e832cbaa32d04ba700d00c2ef5be8491d045ab2a04f82815a5b8d4dd4d9",
+      "rows": 10999,
+      "cols": 11,
+      "columns": [
+        "Warehouse_block",
+        "Mode_of_Shipment",
+        "Customer_care_calls",
+        "Customer_rating",
+        "Cost_of_the_Product",
+        "Prior_purchases",
+        "Product_importance",
+        "Gender",
+        "Discount_offered",
+        "Weight_in_gms",
+        "ArrivedLate"
+      ],
+      "dtypes": {
+        "Warehouse_block": "object",
+        "Mode_of_Shipment": "object",
+        "Customer_care_calls": "int64",
+        "Customer_rating": "int64",
+        "Cost_of_the_Product": "int64",
+        "Prior_purchases": "int64",
+        "Product_importance": "object",
+        "Gender": "object",
+        "Discount_offered": "int64",
+        "Weight_in_gms": "int64",
+        "ArrivedLate": "object"
+      },
+      "missing_counts": {
+        "Warehouse_block": 0,
+        "Mode_of_Shipment": 0,
+        "Customer_care_calls": 0,
+        "Customer_rating": 0,
+        "Cost_of_the_Product": 0,
+        "Prior_purchases": 0,
+        "Product_importance": 0,
+        "Gender": 0,
+        "Discount_offered": 0,
+        "Weight_in_gms": 0,
+        "ArrivedLate": 0
+      },
+      "total_missing": 0,
+      "unique_counts": {
+        "Warehouse_block": 5,
+        "Mode_of_Shipment": 3,
+        "Customer_care_calls": 6,
+        "Customer_rating": 5,
+        "Cost_of_the_Product": 215,
+        "Prior_purchases": 8,
+        "Product_importance": 3,
+        "Gender": 2,
+        "Discount_offered": 65,
+        "Weight_in_gms": 4034,
+        "ArrivedLate": 2
+      },
+      "target_col": "ArrivedLate",
+      "target_distribution": {
+        "kind": "classification",
+        "n_classes": 2,
+        "counts": {
+          "Yes": 6563,
+          "No": 4436
+        },
+        "fractions": {
+          "Yes": 0.596691,
+          "No": 0.403309
+        }
+      },
+      "split_strategy": "stratified_60_20_20_seed42",
+      "seed": 42,
+      "splits": {
+        "train": {
+          "path": "data/processed/ecommerce_shipping/train.csv",
+          "rows": 6599,
+          "cols": 11,
+          "sha256": "38bfae741d59e2b4001f7dc99ab6186ff3b210bc31dd095cd453784470d6937d"
+        },
+        "calib": {
+          "path": "data/processed/ecommerce_shipping/calib.csv",
+          "rows": 2200,
+          "cols": 11,
+          "sha256": "129ded50134df1d036bb1a0cc45d60f0310bf49472cc725293e53120609e7f05"
+        },
+        "test": {
+          "path": "data/processed/ecommerce_shipping/test.csv",
+          "rows": 2200,
+          "cols": 11,
+          "sha256": "bcc9cd4f5632cd990d08f12c3a99d2e7952b16244bc1c46c12027f202185f6b4"
+        },
+        "demo_unlabeled_query": {
+          "path": "data/processed/ecommerce_shipping/demo_unlabeled_query.csv",
+          "rows": 200,
+          "cols": 11,
+          "sha256": "43b93013950a059e0a4e8faef4c269b74345d7e57c5332e564000615c679e8ca"
+        }
+      }
+    },
+    "maternal_health": {
+      "title": "Maternal Health Risk",
+      "source_id": "UCI 863",
+      "downloaded_url": "https://archive.ics.uci.edu/static/public/863/data.csv",
+      "raw_csv_path": "data/raw/maternal_health.csv",
+      "raw_csv_sha256": "c4341bc18c0beffb232f843a256ab4f90f7d25cdb0565e4656b4f7813765cb03",
+      "rows": 1014,
+      "cols": 7,
+      "columns": [
+        "Age",
+        "SystolicBP",
+        "DiastolicBP",
+        "BS",
+        "BodyTemp",
+        "HeartRate",
+        "RiskLevel"
+      ],
+      "dtypes": {
+        "Age": "int64",
+        "SystolicBP": "int64",
+        "DiastolicBP": "int64",
+        "BS": "float64",
+        "BodyTemp": "float64",
+        "HeartRate": "int64",
+        "RiskLevel": "object"
+      },
+      "missing_counts": {
+        "Age": 0,
+        "SystolicBP": 0,
+        "DiastolicBP": 0,
+        "BS": 0,
+        "BodyTemp": 0,
+        "HeartRate": 0,
+        "RiskLevel": 0
+      },
+      "total_missing": 0,
+      "unique_counts": {
+        "Age": 50,
+        "SystolicBP": 19,
+        "DiastolicBP": 16,
+        "BS": 29,
+        "BodyTemp": 8,
+        "HeartRate": 16,
+        "RiskLevel": 3
+      },
+      "target_col": "RiskLevel",
+      "target_distribution": {
+        "kind": "classification",
+        "n_classes": 3,
+        "counts": {
+          "low risk": 406,
+          "mid risk": 336,
+          "high risk": 272
+        },
+        "fractions": {
+          "low risk": 0.400394,
+          "mid risk": 0.331361,
+          "high risk": 0.268245
+        }
+      },
+      "split_strategy": "stratified_60_20_20_seed42",
+      "seed": 42,
+      "splits": {
+        "train": {
+          "path": "data/processed/maternal_health/train.csv",
+          "rows": 608,
+          "cols": 7,
+          "sha256": "0962d181c7ee7772d6c78caa9de95fe7eabd18d05bab5f229a43e7595958a4c1"
+        },
+        "calib": {
+          "path": "data/processed/maternal_health/calib.csv",
+          "rows": 203,
+          "cols": 7,
+          "sha256": "42a44a0b3e34961778ced14feeb7c7ffaae31143d6bb89b66c2f9b3b1a77eabe"
+        },
+        "test": {
+          "path": "data/processed/maternal_health/test.csv",
+          "rows": 203,
+          "cols": 7,
+          "sha256": "93edf06fd571c89fd1fb8259919fcd9c683d95761f95d30b174c19b230d8b966"
+        },
+        "demo_unlabeled_query": {
+          "path": "data/processed/maternal_health/demo_unlabeled_query.csv",
+          "rows": 100,
+          "cols": 7,
+          "sha256": "f8d2e4e0900e9ac26c7635f1effeac2e20f438238b4d016e42398f52ba929459"
+        }
+      },
+      "clean_group_splits": {
+        "strategy": "StratifiedGroupKFold_n5_sha256_non_target_seed42",
+        "cross_split_feature_hash_overlap": 0,
+        "train": {
+          "path": "data/processed/maternal_health/clean_group_splits/train.csv",
+          "rows": 608,
+          "cols": 7,
+          "unique_feature_groups": 251,
+          "sha256": "5d17c97b91def1f8bd1c24afe21590503d848d6c751834fb0dbf9b16bfc568e6"
+        },
+        "calib": {
+          "path": "data/processed/maternal_health/clean_group_splits/calib.csv",
+          "rows": 203,
+          "cols": 7,
+          "unique_feature_groups": 88,
+          "sha256": "c63e036c9cb1a0cd902322a35d1451eee1619952d5a8e326970225e0d6e2c30e"
+        },
+        "test": {
+          "path": "data/processed/maternal_health/clean_group_splits/test.csv",
+          "rows": 203,
+          "cols": 7,
+          "unique_feature_groups": 77,
+          "sha256": "03a6c1f5990df2ea8092b929024a839f551d2f97dfae97378bb55e79ec29ee23"
+        }
+      }
+    },
+    "seoul_bike": {
+      "title": "Seoul Bike Sharing Demand",
+      "source_id": "UCI 560 / OpenML 46297",
+      "downloaded_url": "https://archive.ics.uci.edu/static/public/560/data.csv",
+      "raw_csv_path": "data/raw/seoul_bike.csv",
+      "raw_csv_sha256": "a1c3a0e03a824b415af5581020f720e79c92b83a5c838ff1f4a3006c992ed22a",
+      "rows": 8760,
+      "cols": 14,
+      "columns": [
+        "Date",
+        "Rented Bike Count",
+        "Hour",
+        "Temperature",
+        "Humidity",
+        "Wind speed",
+        "Visibility",
+        "Dew point temperature",
+        "Solar Radiation",
+        "Rainfall",
+        "Snowfall",
+        "Seasons",
+        "Holiday",
+        "Functioning Day"
+      ],
+      "dtypes": {
+        "Date": "object",
+        "Rented Bike Count": "int64",
+        "Hour": "int64",
+        "Temperature": "float64",
+        "Humidity": "int64",
+        "Wind speed": "float64",
+        "Visibility": "int64",
+        "Dew point temperature": "float64",
+        "Solar Radiation": "float64",
+        "Rainfall": "float64",
+        "Snowfall": "float64",
+        "Seasons": "object",
+        "Holiday": "object",
+        "Functioning Day": "object"
+      },
+      "missing_counts": {
+        "Date": 0,
+        "Rented Bike Count": 0,
+        "Hour": 0,
+        "Temperature": 0,
+        "Humidity": 0,
+        "Wind speed": 0,
+        "Visibility": 0,
+        "Dew point temperature": 0,
+        "Solar Radiation": 0,
+        "Rainfall": 0,
+        "Snowfall": 0,
+        "Seasons": 0,
+        "Holiday": 0,
+        "Functioning Day": 0
+      },
+      "total_missing": 0,
+      "unique_counts": {
+        "Date": 365,
+        "Rented Bike Count": 2166,
+        "Hour": 24,
+        "Temperature": 546,
+        "Humidity": 90,
+        "Wind speed": 65,
+        "Visibility": 1789,
+        "Dew point temperature": 556,
+        "Solar Radiation": 345,
+        "Rainfall": 61,
+        "Snowfall": 51,
+        "Seasons": 4,
+        "Holiday": 2,
+        "Functioning Day": 2
+      },
+      "target_col": "Rented Bike Count",
+      "target_distribution": {
+        "kind": "regression",
+        "count": 8760,
+        "mean": 704.6020547945205,
+        "std": 644.9974677392156,
+        "min": 0.0,
+        "p10": 64.0,
+        "median": 504.5,
+        "p90": 1671.1000000000004,
+        "max": 3556.0
+      },
+      "split_strategy": "chronological_60_20_20",
+      "seed": 42,
+      "splits": {
+        "train": {
+          "path": "data/processed/seoul_bike/train.csv",
+          "rows": 5256,
+          "cols": 14,
+          "sha256": "3f6db6e365a78c42f84f96411158c249503ab2b0f8a4518a77f826314f7a1a74"
+        },
+        "calib": {
+          "path": "data/processed/seoul_bike/calib.csv",
+          "rows": 1752,
+          "cols": 14,
+          "sha256": "ddea2e284c7d223197ecba26daf2760b52f46f52a340db9d035b58b456c7c0c6"
+        },
+        "test": {
+          "path": "data/processed/seoul_bike/test.csv",
+          "rows": 1752,
+          "cols": 14,
+          "sha256": "be23c3d96d44f85b5618990079249a07842fe7cc3464c4009bb1dddca080530e"
+        },
+        "demo_unlabeled_query": {
+          "path": "data/processed/seoul_bike/demo_unlabeled_query.csv",
+          "rows": 240,
+          "cols": 14,
+          "sha256": "c17448edb17c4b62606f8e4ba9895a68d790c94e57743a29871d63662722fda4"
+        }
+      }
+    }
+  }
+}

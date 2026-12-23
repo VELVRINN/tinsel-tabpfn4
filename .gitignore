@@ -1,0 +1,27 @@
+# Secrets & local configs
+.env
+*.env
+.env.*
+*secret*
+*token*
+*api_key*
+kaggle.json
+*.textClipping
+
+# Raw datasets & heavy/media artifacts
+data/raw/
+exports/*.mp4
+exports/*.wav
+exports/audio_*
+exports/render_tmp*
+exports/*preview*
+
+# Python / OS caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+._*
+Thumbs.db
