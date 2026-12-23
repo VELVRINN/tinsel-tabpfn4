@@ -1,7 +1,10 @@
 # Tinsel — Guarded Predictive Agent over DuckDB + TabPFN-4 (`Door 10`)
 
-> **🎬 Walkthrough Video (~3 min) — Uploading Next:** Final video walkthrough link will be placed here right after recording & rendering.
-> **🚀 Launch Locally in 1 Command:** `make dashboard` (defaults to **Instant Zero-Key Replay Mode** — zero API keys needed)
+[![Watch the 3-Minute Walkthrough Video on YouTube](assets/thumbnail_door10.png)](https://youtu.be/LOze4MNxRVg)
+
+> **🎬 3-Minute Walkthrough Video:** https://youtu.be/LOze4MNxRVg
+> **📦 Public Repository:** https://github.com/VELVRINN/tinsel-tabpfn4
+> **🚀 Launch Locally in 1 Command:** `make dashboard` (defaults to **Instant Zero-Key Replay Mode** — zero API keys needed) · **Author:** Nishant bhati
 
 ---
 
@@ -90,6 +93,9 @@ All datasets are verified non-cookbook open tables (`OpenML 46924`, `UCI 863`, `
 ## One-Command Reproducibility & Cloud Deployment
 
 ```bash
+# 0. Clone the repository
+git clone https://github.com/VELVRINN/tinsel-tabpfn4.git && cd tinsel-tabpfn4
+
 # 1. Install pinned lightweight dependencies
 pip install -r requirements.txt
 

@@ -3,6 +3,7 @@
 - **Target Pacing:** ~130–135 WPM | **Spoken Words:** 382 | **Explicit Pauses:** 13.65s | **Estimated Runtime:** 183–190s (~3:05)
 - **Voice Direction (`instruct`):** `Calm, warm, confident male tech explainer speaking at a steady unhurried pace with natural pauses, clear articulation, and friendly energy.`
 - **Audience:** Fellow elves at the North Pole workshop (warm, unhurried, friendly storytelling with dense metrics pushed to kinetic KPI badges).
+- **Repository:** https://github.com/VELVRINN/tinsel-tabpfn4 | **Walkthrough Video:** https://youtu.be/LOze4MNxRVg
 
 ---
 
