@@ -100,8 +100,17 @@ class TinselAgent:
             )
         return self._client
 
-    def _llm_json(self, tag: str, prompt: str, max_tokens: int = 512) -> dict[str, Any]:
-        ck = hashlib.sha256(f"{tag}|{prompt}".encode("utf-8")).hexdigest()
+    def _llm_json(
+        self,
+        tag: str,
+        prompt: str,
+        max_tokens: int = 512,
+        cache_key_prompt: str | None = None,
+    ) -> dict[str, Any]:
+        raw_ck = hashlib.sha256(f"{tag}|{prompt}".encode("utf-8")).hexdigest()
+        if raw_ck in self._cache:
+            return {**self._cache[raw_ck], "_cache_hit": True}
+        ck = hashlib.sha256(f"{tag}|{cache_key_prompt or prompt}".encode("utf-8")).hexdigest()
         if ck in self._cache:
             return {**self._cache[ck], "_cache_hit": True}
 
@@ -340,8 +349,11 @@ Verified tool output JSON:
 {json.dumps(payload, indent=2, default=str)[:3500]}
 
 Return ONLY JSON: {{"reply": "..."}}"""
+        stable_prompt = re.sub(r'"(?:execution_ms|latency_ms)":\s*[0-9.]+', '"_timing_ms": 0', prompt)
         try:
-            draft = str(self._llm_json("verbalize", prompt, max_tokens=280).get("reply", "")).strip()
+            draft = str(
+                self._llm_json("verbalize", prompt, max_tokens=280, cache_key_prompt=stable_prompt).get("reply", "")
+            ).strip()
         except RuntimeError:
             txt = self._deterministic_summary(kind, payload)
             rep = verify_response_faithfulness(txt, payload, user_query=user_query, extra_allowed_numbers=extra_allowed)
@@ -359,8 +371,16 @@ Verified JSON:
 {json.dumps(payload, indent=2, default=str)[:3500]}
 
 Return ONLY JSON: {{"reply": "..."}}"""
+        stable_repair_prompt = re.sub(r'"(?:execution_ms|latency_ms)":\s*[0-9.]+', '"_timing_ms": 0', repair_prompt)
         try:
-            repaired_draft = str(self._llm_json("verbalize_repair", repair_prompt, max_tokens=280).get("reply", "")).strip()
+            repaired_draft = str(
+                self._llm_json(
+                    "verbalize_repair",
+                    repair_prompt,
+                    max_tokens=280,
+                    cache_key_prompt=stable_repair_prompt,
+                ).get("reply", "")
+            ).strip()
         except RuntimeError:
             repaired_draft = ""
         rep2 = verify_response_faithfulness(
