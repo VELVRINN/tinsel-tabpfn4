@@ -527,7 +527,6 @@ class TabPFNEngine:
     def ensure_benchmark_predictions(self) -> dict[str, dict[str, Any]]:
         """Fit/evaluate & persist holdout predictions for all 3 datasets (+ Maternal reliability & Seoul Split-CQR)."""
         results: dict[str, dict[str, Any]] = {}
-        self.init_breaker()
 
         # 1) E-Commerce Shipping binary
         ec_npz = PREDS_DIR / "ecommerce_shipping_test.npz"

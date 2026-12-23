@@ -340,7 +340,12 @@ Verified tool output JSON:
 {json.dumps(payload, indent=2, default=str)[:3500]}
 
 Return ONLY JSON: {{"reply": "..."}}"""
-        draft = str(self._llm_json("verbalize", prompt, max_tokens=280).get("reply", "")).strip()
+        try:
+            draft = str(self._llm_json("verbalize", prompt, max_tokens=280).get("reply", "")).strip()
+        except RuntimeError:
+            txt = self._deterministic_summary(kind, payload)
+            rep = verify_response_faithfulness(txt, payload, user_query=user_query, extra_allowed_numbers=extra_allowed)
+            return txt, rep.to_dict()
         rep = verify_response_faithfulness(draft, payload, user_query=user_query, extra_allowed_numbers=extra_allowed)
         if rep.faithful and draft:
             return draft, rep.to_dict()
@@ -354,7 +359,10 @@ Verified JSON:
 {json.dumps(payload, indent=2, default=str)[:3500]}
 
 Return ONLY JSON: {{"reply": "..."}}"""
-        repaired_draft = str(self._llm_json("verbalize_repair", repair_prompt, max_tokens=280).get("reply", "")).strip()
+        try:
+            repaired_draft = str(self._llm_json("verbalize_repair", repair_prompt, max_tokens=280).get("reply", "")).strip()
+        except RuntimeError:
+            repaired_draft = ""
         rep2 = verify_response_faithfulness(
             repaired_draft, payload, user_query=user_query, extra_allowed_numbers=extra_allowed, repaired=True
         )
